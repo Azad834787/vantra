@@ -113,6 +113,41 @@
     counters.forEach((el) => co.observe(el));
   }
 
+  // ---- Hintergrundbilder bewegen sich beim Scrollen langsamer (Parallax) ----
+  const bgs = Array.from(document.querySelectorAll(".testimonial__bg, .contact__bg"));
+  if (bgs.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ticking = false;
+    const run = () => {
+      ticking = false;
+      bgs.forEach((img) => {
+        const box = img.parentElement.getBoundingClientRect();
+        if (box.bottom < -200 || box.top > window.innerHeight + 200) return;
+        const off = box.top + box.height / 2 - window.innerHeight / 2;
+        const limit = img.offsetHeight * 0.09;
+        img.style.setProperty("--py", Math.max(-limit, Math.min(limit, -off * 0.12)).toFixed(1) + "px");
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    run();
+  }
+
+  // ---- Spotlight auf Karten folgt der Maus ----
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".service, .step, .plan").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--mx");
+        card.style.removeProperty("--my");
+      });
+    });
+  }
+
   // ---- FAQ: immer nur eine Antwort offen ----
   const details = document.querySelectorAll(".faq__list details");
   details.forEach((d) => d.addEventListener("toggle", () => {

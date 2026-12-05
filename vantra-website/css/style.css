@@ -198,7 +198,7 @@ img { display: block; max-width: 100%; }
 .loss__sources a:hover { color: var(--accent); }
 
 /* ---------- Leistungen ---------- */
-.services { background: var(--bg-alt); }
+.services { background: linear-gradient(180deg, var(--bg) 0, var(--bg-alt) 170px, var(--bg-alt) calc(100% - 170px), var(--bg) 100%); }
 .services__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .service { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 14px 14px 30px; box-shadow: var(--shadow-sm); transition: transform .3s, box-shadow .3s; }
 .service:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
@@ -220,14 +220,15 @@ img { display: block; max-width: 100%; }
 .case__overlay span { color: #D5D8E8; font-size: 1.1rem; }
 
 /* ---------- Kundenstimme ---------- */
-.testimonial { position: relative; padding: 170px 0; overflow: hidden; text-align: center; }
-.testimonial__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.testimonial::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(8,17,58,.92), rgba(32,67,232,.80)); }
+.testimonial { position: relative; isolation: isolate; margin: 0 24px; padding: 190px 0; overflow: hidden; text-align: center; border-radius: 40px; box-shadow: 0 30px 80px rgba(8,17,58,.18); }
+.testimonial__bg, .contact__bg { position: absolute; left: 0; top: -13%; width: 100%; height: 126%; object-fit: cover; will-change: transform; transform: translate3d(0, var(--py, 0px), 0); }
+.testimonial__bg { object-position: center 60%; filter: brightness(1.28) contrast(1.22) saturate(1.3); }
+.testimonial::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 52% at 50% 46%, rgba(8,17,58,.62), rgba(8,17,58,0) 78%), linear-gradient(180deg, rgba(8,17,58,.55) 0%, rgba(32,67,232,.10) 40%, rgba(32,67,232,.14) 62%, rgba(8,17,58,.72) 100%); }
 .testimonial .container { position: relative; z-index: 1; }
 .testimonial__quote { margin: 0 auto; max-width: 900px; }
 .testimonial__quote blockquote { margin: 0 0 30px; font: 700 clamp(1.7rem, 3.6vw, 2.8rem)/1.25 var(--font-head); color: var(--head); letter-spacing: -.02em; }
-.testimonial__quote blockquote { color: #fff; }
-.testimonial__quote figcaption { color: #FFD27A; font-size: 1.1rem; font-weight: 600; }
+.testimonial__quote blockquote { color: #fff; text-shadow: 0 2px 28px rgba(8,17,58,.65); }
+.testimonial__quote figcaption { text-shadow: 0 1px 14px rgba(8,17,58,.7); color: #FFD27A; font-size: 1.1rem; font-weight: 600; }
 
 /* ---------- Ablauf ---------- */
 .process__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -239,7 +240,7 @@ img { display: block; max-width: 100%; }
 .process__cta { text-align: center; margin: 48px 0 0; }
 
 /* ---------- Preise ---------- */
-.pricing { background: var(--bg-alt); }
+.pricing { background: linear-gradient(180deg, var(--bg) 0, var(--bg-alt) 170px, var(--bg-alt) calc(100% - 170px), var(--bg) 100%); }
 .pricing__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: center; }
 .plan { background: var(--surface); padding: 44px 38px; border-radius: 24px; border: 1px solid var(--line); position: relative; box-shadow: var(--shadow-sm); }
 .plan--featured { padding: 60px 38px; border: 2px solid var(--accent); background: linear-gradient(180deg, #F0F3FF 0%, #fff 55%); box-shadow: 0 30px 70px rgba(32,67,232,.20); }
@@ -278,9 +279,10 @@ img { display: block; max-width: 100%; }
 .faq__list details p { font-size: 1.1rem; margin: 0 0 30px; }
 
 /* ---------- Kontakt ---------- */
-.contact { overflow: hidden; }
-.contact__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.contact::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(8,17,58,.95) 0%, rgba(32,67,232,.84) 100%); }
+.contact { overflow: hidden; isolation: isolate; margin: 0 24px 64px; border-radius: 40px; box-shadow: 0 30px 80px rgba(8,17,58,.20); }
+.contact__bg { filter: brightness(1.18) contrast(1.15) saturate(1.25); }
+.contact::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,17,58,.90) 0%, rgba(8,17,58,.68) 42%, rgba(32,67,232,.22) 100%), linear-gradient(180deg, rgba(8,17,58,.35) 0%, transparent 30%, rgba(8,17,58,.45) 100%); }
+.contact__info h2, .contact__direct { text-shadow: 0 2px 24px rgba(8,17,58,.6); }
 .contact__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: center; }
 .contact h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); color: #fff; }
 
@@ -436,4 +438,23 @@ img { display: block; max-width: 100%; }
   .twinkle { animation: none; opacity: .7; }
   .plan--featured, .lg-dot, .lg-end { animation: none !important; }
   .progress { display: none; }
+}
+
+/* Spotlight: ein weicher Lichtfleck folgt der Maus auf Karten */
+.service, .step, .plan:not(.plan--featured) { background-image: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgba(32,67,232,.10), rgba(25,194,242,.05) 45%, transparent 70%); }
+.step { position: relative; }
+
+/* Kleine Bildschirme: etwas schmalere Ränder */
+@media (max-width: 600px) {
+  .testimonial, .contact { margin-left: 12px; margin-right: 12px; border-radius: 28px; }
+  .contact { margin-bottom: 40px; }
+  .testimonial { padding: 120px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial__bg, .contact__bg { transform: none; }
+}
+
+/* Auf Tablets und Handys nur von unten einblenden (kein seitlicher Überlauf) */
+@media (max-width: 1024px) {
+  .services__grid .reveal:not(.is-in):nth-child(n), .process__list .reveal:not(.is-in):nth-child(n), .cases__grid .case--large.reveal:not(.is-in) { transform: translateY(30px); }
 }
