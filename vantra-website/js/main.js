@@ -1,0 +1,114 @@
+/* ==========================================================
+   Vantra Studio – Interaktionen
+   ========================================================== */
+(function () {
+  "use strict";
+
+  const header = document.getElementById("header");
+  const stickyCta = document.getElementById("stickyCta");
+  const contact = document.getElementById("kontakt");
+
+  // ---- Header-Hintergrund & mobiler Sticky-Button beim Scrollen ----
+  function onScroll() {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("is-scrolled", y > 20);
+    if (stickyCta && contact) {
+      const contactVisible = contact.getBoundingClientRect().top < window.innerHeight;
+      stickyCta.classList.toggle("is-visible", y > 600 && !contactVisible);
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ---- Mobile Navigation ----
+  const burger = document.getElementById("burger");
+  const nav = document.getElementById("nav");
+  if (burger && nav) {
+    const toggle = (open) => {
+      nav.classList.toggle("is-open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+    burger.addEventListener("click", () => toggle(!nav.classList.contains("is-open")));
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
+  }
+
+  // ---- Elemente beim Scrollen sanft einblenden ----
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const siblings = Array.from(entry.target.parentElement.children).filter((el) => el.classList.contains("reveal"));
+        entry.target.style.transitionDelay = Math.min(siblings.indexOf(entry.target), 3) * 100 + "ms";
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  }
+
+  // ---- FAQ: immer nur eine Antwort offen ----
+  const details = document.querySelectorAll(".faq__list details");
+  details.forEach((d) => d.addEventListener("toggle", () => {
+    if (d.open) details.forEach((o) => { if (o !== d) o.open = false; });
+  }));
+
+  // ---- Preis-Buttons: gewähltes Paket ins Formular übernehmen ----
+  const planField = document.getElementById("planField");
+  document.querySelectorAll("[data-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => { if (planField) planField.value = btn.dataset.plan; });
+  });
+
+  // ---- Kontaktformular: Prüfung & Versand (Formspree) ----
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("formStatus");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let valid = true;
+      form.querySelectorAll("[required]").forEach((field) => {
+        const ok = field.type === "checkbox" ? field.checked : field.checkValidity() && field.value.trim() !== "";
+        (field.type === "checkbox" ? field.closest("label") : field).classList.toggle("is-invalid", !ok);
+        if (!ok) valid = false;
+      });
+      if (!valid) {
+        status.className = "form__status err";
+        status.textContent = "Bitte fülle Name, E-Mail und die Zustimmung aus.";
+        return;
+      }
+
+      // Solange keine echte Formspree-ID eingetragen ist: nur Demo-Meldung
+      if (form.action.includes("DEINE-ID")) {
+        status.className = "form__status ok";
+        status.textContent = "Demo-Modus: Bitte Formspree-ID in index.html eintragen.";
+        return;
+      }
+
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      btn.textContent = "Wird gesendet …";
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.className = "form__status ok";
+        status.textContent = "Danke! Wir melden uns so schnell wie möglich bei dir.";
+      } catch {
+        status.className = "form__status err";
+        status.textContent = "Da ist etwas schiefgelaufen. Schreib uns bitte direkt per E-Mail.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Erstgespräch anfragen";
+      }
+    });
+  }
+
+  // ---- Jahr im Footer ----
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+})();
