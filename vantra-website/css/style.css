@@ -22,6 +22,7 @@
   --accent: #2043E8;       /* Markenfarbe: tiefes Royalblau */
   --accent-dark: #1731C0;
   --accent-soft: #E8EDFF;
+  --violet: #8B5CF6;       /* Akzent: Lila (Logo-Stern) */
   --cyan: #19C2F2;         /* Akzent: Eisblau/Cyan */
   --gold: #F5B63A;         /* Akzent: Gold */
   --warm: #F5B63A;
@@ -104,7 +105,10 @@ img { display: block; max-width: 100%; }
 .lg-dot { animation: lgDot .8s cubic-bezier(.3,1.6,.5,1) .85s backwards; }
 .lg-l { animation: lgL .75s cubic-bezier(.2,.9,.25,1) calc(.55s + var(--i) * 70ms) backwards; }
 .lg-end { animation: lgDot .7s cubic-bezier(.3,1.6,.5,1) 1.15s backwards; }
+.logo:not(.logo--static) .lg-dot { animation: lgDot .8s cubic-bezier(.3,1.6,.5,1) .85s backwards, twinkleLogo 5.5s ease-in-out 2.6s infinite; }
+.logo:not(.logo--static) .lg-end { animation: lgDot .7s cubic-bezier(.3,1.6,.5,1) 1.15s backwards, twinkleLogo 5.5s ease-in-out 3.1s infinite; }
 .logo--static .lg-a, .logo--static .lg-b, .logo--static .lg-dot, .logo--static .lg-l, .logo--static .lg-end { animation: none; }
+@keyframes twinkleLogo { 0%, 86%, 100% { transform: scale(1) rotate(0); } 93% { transform: scale(1.45) rotate(45deg); } }
 @keyframes lgA { from { opacity: 0; transform: translate(-26px, -22px) rotate(-14deg) scale(.7); } }
 @keyframes lgB { from { opacity: 0; transform: translate(26px, 22px) rotate(14deg) scale(.7); } }
 @keyframes lgDot { from { opacity: 0; transform: translateY(-34px) scale(.2); } }
@@ -389,4 +393,47 @@ img { display: block; max-width: 100%; }
   .reveal { opacity: 1; transform: none; }
   .hero__stage { transform: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* ==========================================================
+   Effekte
+   ========================================================== */
+/* Lese-Fortschritt oben */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 150; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--accent), var(--cyan), var(--violet)); pointer-events: none; }
+
+/* Überschriften bekommen einen farbigen Strich, der sich zeichnet */
+.section__title::after { content: ""; display: block; width: 0; height: 4px; margin-top: 20px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--cyan), var(--violet)); transition: width .9s cubic-bezier(.2,.8,.2,1) .35s; }
+.section__title.is-in::after { width: 84px; }
+.no-js .section__title::after { width: 84px; }
+.pricing__note::after, .care__lead::after { content: none; }
+
+/* Funkel-Sterne in der Anspruch-Sektion */
+.twinkle { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: var(--s); height: var(--s); background: linear-gradient(135deg, #E4D8FF, var(--violet)); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: 0; animation: twinkle 4.8s ease-in-out var(--d) infinite; filter: drop-shadow(0 0 8px rgba(139,92,246,.8)); }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 45%, 55% { opacity: .95; transform: scale(1) rotate(45deg); } }
+
+/* Empfohlenes Paket: wandernder Farbrand wie beim Hero-Bild */
+.plan--featured { border: 2px solid transparent; background: linear-gradient(180deg, #F0F3FF 0%, #fff 55%) padding-box, conic-gradient(from var(--ang), var(--accent), var(--cyan), var(--violet), var(--accent)) border-box; animation: spinAng 9s linear infinite; }
+
+/* Karten heben sich weich an */
+.service, .plan, .case, .step { transition: opacity .8s ease, transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s; }
+.service.reveal.is-in:hover, .plan.reveal.is-in:hover, .step.reveal.is-in:hover { transform: translateY(-6px); }
+.case.reveal.is-in:hover { transform: translateY(-5px); box-shadow: 0 26px 60px rgba(8,17,58,.20); }
+.plan--featured:hover { box-shadow: 0 34px 80px rgba(32,67,232,.28); }
+.case__overlay span { transition: transform .4s ease; }
+.case:hover .case__overlay span { transform: translateY(-4px); }
+
+/* Einblenden: Karten kommen leicht von der Seite bzw. unscharf herein */
+.services__grid .reveal:not(.is-in):nth-child(1), .process__list .reveal:not(.is-in):nth-child(1) { transform: translate(-30px, 30px); }
+.services__grid .reveal:not(.is-in):nth-child(3), .process__list .reveal:not(.is-in):nth-child(3) { transform: translate(30px, 30px); }
+.cases__grid .case--large.reveal:not(.is-in) { transform: translateX(-40px); }
+.loss__img.reveal:not(.is-in) { transform: scale(.94) translateY(30px); }
+
+/* Frage-Antworten gleiten auf */
+.faq__list details[open] p { animation: faqIn .45s ease; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle { animation: none; opacity: .7; }
+  .plan--featured, .lg-dot, .lg-end { animation: none !important; }
+  .progress { display: none; }
 }

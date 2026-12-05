@@ -44,6 +44,7 @@
         const siblings = Array.from(entry.target.parentElement.children).filter((el) => el.classList.contains("reveal"));
         entry.target.style.transitionDelay = Math.min(siblings.indexOf(entry.target), 3) * 100 + "ms";
         entry.target.classList.add("is-in");
+        entry.target.addEventListener("transitionend", () => { entry.target.style.transitionDelay = ""; }, { once: true });
         io.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
@@ -74,6 +75,42 @@
       stage.style.setProperty("--ry", "0deg");
       stage.style.setProperty("--rx", "0deg");
     });
+  }
+
+  // ---- Lese-Fortschritt oben ----
+  const progress = document.getElementById("progress");
+  if (progress) {
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+    };
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  }
+
+  // ---- Zahlen zählen hoch, sobald sie sichtbar werden ----
+  const counters = document.querySelectorAll("[data-count]");
+  const noMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (counters.length && "IntersectionObserver" in window && !noMotion) {
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        co.unobserve(el);
+        const m = el.textContent.match(/^([+\-]?)(\d+)([\s\S]*)$/);
+        if (!m) return;
+        const target = parseInt(m[2], 10), start = performance.now(), dur = 1300;
+        const tick = (now) => {
+          const t = Math.min((now - start) / dur, 1);
+          el.textContent = m[1] + Math.round(target * (1 - Math.pow(1 - t, 3))) + m[3];
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = m[1] + "0" + m[3];
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => co.observe(el));
   }
 
   // ---- FAQ: immer nur eine Antwort offen ----
