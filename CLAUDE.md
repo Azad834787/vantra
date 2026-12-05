@@ -1,0 +1,44 @@
+# Vantra
+
+Statische Marketing-Website von **Vantra Studio** (Webdesign für KMU und Startups), Sprache Deutsch.
+Kein Framework, kein Build-Schritt, kein Backend.
+
+## Ordnerstruktur
+
+```
+vantra-website/
+  index.html, impressum.html, datenschutz.html, 404.html
+  css/style.css        Gesamtes Styling (CSS-Variablen, Mobile-first)
+  js/main.js           Interaktionen (Header beim Scrollen, Sticky-CTA, ...), eine IIFE mit "use strict"
+  img/                 Bilder (jpg, svg), og-image.jpg ist 1200x630
+  fonts/               Self-hosted Inter und Syne (woff2) + Lizenzdateien
+  bildquellen.txt      Nachweis der Bildquellen (CC0)
+  robots.txt, sitemap.xml
+_archiv-*/             Nur lokal, per .gitignore ausgeschlossen. Nie committen.
+```
+
+## Befehle
+
+Es gibt keine Installation, keinen Build, keine Tests und keinen Linter.
+
+- Start (lokale Vorschau): `python -m http.server 8000 --directory vantra-website`, dann http://localhost:8000
+- Alternativ `index.html` direkt im Browser öffnen.
+- Prüfen vor Abschluss: Seite im Browser auf Desktop-Breite und ca. 375 px Breite ansehen, Konsole auf Fehler prüfen, interne Links testen.
+
+## Konventionen
+
+- Reines HTML, CSS, Vanilla-JS. Keine neuen Abhängigkeiten oder CDNs. Schriften bleiben self-hosted (DSGVO).
+- Texte, Kommentare und Commit-Messages auf Deutsch. Dateien in UTF-8, `lang="de"`.
+- Canonical-/OG-URLs zeigen auf `https://vantra-studio.de/`.
+- Neue Bilder: Quelle und Lizenz in `bildquellen.txt` eintragen. Keine Bilder mit ungeklärter Lizenz.
+- Bildraster immer symmetrisch: nie eine verwaiste Kachel (kein 2+1). Auf allen Breakpoints prüfen.
+- Impressum und Datenschutz nicht inhaltlich ändern, ohne dass der Nutzer es ausdrücklich verlangt.
+- Keine Secrets, `.env`-Dateien oder Zugangsdaten committen.
+
+## Arbeitsregeln für autonome Sessions
+
+1. Immer in einem eigenen Branch arbeiten (`feature/...` oder `fix/...`). Nie direkt auf `main` pushen.
+2. Änderungen klein halten und in einer Pull Request gegen `main` bündeln.
+3. Vor dem Abschluss prüfen: Seite lädt ohne Konsolenfehler, Layout auf Mobil und Desktop in Ordnung, keine kaputten Links oder Bildpfade.
+4. Am Ende eine kurze Zusammenfassung der Änderungen schreiben (PR-Beschreibung und Antwort im Chat).
+5. Nichts löschen oder überschreiben, was nicht zur Aufgabe gehört. Bei Unklarheit nachfragen.
