@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Vantra Studio – Websites, die verkaufen">
   <meta name="twitter:description" content="Webdesign für Unternehmer, die nicht länger zusehen wollen. Kostenloses Erstgespräch anfragen.">
   <meta name="twitter:image" content="https://vantra-studio.de/img/og-image.jpg">
-  <meta name="theme-color" content="#07080D">
+  <meta name="theme-color" content="#FFFFFF">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,7 +38,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235468FF'/><path d='M9 9l7 14 7-14' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 
   <!-- Schriften werden lokal aus /fonts geladen (siehe css/style.css), keine Verbindung zu Google. -->
-  <link rel="preload" as="image" href="img/hero.jpg">
+  <link rel="preload" as="image" href="img/leistung-strategie.jpg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -66,19 +66,39 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <img class="hero__bg" src="img/hero.jpg" alt="" aria-hidden="true">
-    <div class="container hero__content">
-      <h1 class="hero__title reveal">Während du zögerst, gewinnt deine Konkurrenz <em>deine Kunden.</em></h1>
-      <p class="hero__lead reveal">Wir bauen Websites, die verkaufen. Für Unternehmer, die nicht länger zusehen wollen.</p>
-      <div class="hero__actions reveal">
-        <a href="#kontakt" class="btn btn--primary btn--lg">
-          Kostenloses Erstgespräch anfragen
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal">Webdesign für KMU und Startups</p>
+        <h1 class="hero__title reveal">Während du zögerst, gewinnt deine Konkurrenz <em>deine Kunden.</em></h1>
+        <p class="hero__lead reveal">Wir bauen Websites, die verkaufen. Für Unternehmer, die nicht länger zusehen wollen.</p>
+        <div class="hero__actions reveal">
+          <a href="#kontakt" class="btn btn--primary btn--lg">
+            Kostenloses Erstgespräch anfragen
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#preise" class="btn btn--ghost btn--lg">Preise ansehen</a>
+        </div>
       </div>
-      <p class="hero__trust reveal">Festpreis-Angebot · Onepager in 7 Werktagen live · Persönliche Betreuung</p>
+      <div class="hero__visual reveal">
+        <img class="hero__photo" src="img/leistung-strategie.jpg" alt="Aufgeklappter Laptop auf einem hellen Tisch mit farbigem Bildschirm" width="1280" height="720" fetchpriority="high">
+        <span class="hero__chip hero__chip--a" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#12B886"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Mobil optimiert
+        </span>
+        <span class="hero__chip hero__chip--b" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#3F52F0"/><path d="M13 5l-5 8h4l-1 6 5-8h-4l1-6z" fill="#fff"/></svg>
+          Schnell ladend
+        </span>
+      </div>
     </div>
-    <a href="#verlust" class="hero__scroll" aria-label="Weiter nach unten"><span></span></a>
+    <div class="container">
+      <ul class="trust reveal">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Festpreis-Angebot<small>Kein Preis-Risiko</small></span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Onepager in 7 Werktagen<small>Fester Liefertermin</small></span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 19v-1a4 4 0 00-4-4H8a4 4 0 00-4 4v1M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 19v-1a4 4 0 00-3-3.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Persönliche Betreuung<small>Ein Ansprechpartner</small></span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3zM9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zufriedenheits-Garantie<small>50&nbsp;% erst bei Zufriedenheit</small></span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ============ VERLUST ============ -->
