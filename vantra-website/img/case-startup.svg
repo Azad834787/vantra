@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 10 1200 800" preserveAspectRatio="xMidYMin slice">
+  <!-- Eigene Grafik, Vantra Studio: Landingpage mit Anmeldeformular. Keine Fremdrechte. -->
+  <defs>
+    <radialGradient id="g" cx="15%" cy="20%" r="80%">
+      <stop offset="0" stop-color="#FFB020" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FFB020" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="90%" cy="90%" r="60%">
+      <stop offset="0" stop-color="#5468FF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#5468FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="-200" y="-100" width="1200" height="1000" fill="#0D0F17"/>
+  <rect x="-200" y="-100" width="1200" height="1000" fill="url(#g)"/>
+  <rect x="-200" y="-100" width="1200" height="1000" fill="url(#g2)"/>
+
+  <!-- Rakete -->
+  <g transform="translate(150 110) rotate(35)">
+    <path d="M0 -90 C 40 -50, 44 20, 30 70 H -30 C -44 20, -40 -50, 0 -90 Z" fill="#F5F6FB"/>
+    <circle cx="0" cy="-20" r="18" fill="#5468FF"/>
+    <path d="M-30 30 L-60 80 L-30 70 Z" fill="#8E9BFF"/>
+    <path d="M30 30 L60 80 L30 70 Z" fill="#8E9BFF"/>
+    <path d="M-18 74 Q0 140 18 74 Z" fill="#FFB020"/>
+  </g>
+
+  <!-- Anmeldekarte -->
+  <g transform="translate(330 120)">
+    <rect width="400" height="360" rx="22" fill="#141724" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="36" y="40" width="220" height="22" rx="7" fill="#F5F6FB" fill-opacity=".9"/>
+    <rect x="36" y="72" width="160" height="22" rx="7" fill="#8E9BFF"/>
+    <rect x="36" y="118" width="280" height="10" rx="5" fill="#A7ADC6" fill-opacity=".45"/>
+    <rect x="36" y="168" width="328" height="52" rx="14" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".14"/>
+    <rect x="56" y="188" width="150" height="12" rx="6" fill="#7A809C"/>
+    <rect x="36" y="238" width="328" height="56" rx="28" fill="#5468FF"/>
+    <rect x="140" y="260" width="120" height="12" rx="6" fill="#fff" fill-opacity=".9"/>
+    <g fill="#8E9BFF">
+      <circle cx="48" cy="324" r="10"/><circle cx="66" cy="324" r="10" fill="#FFB020"/><circle cx="84" cy="324" r="10" fill="#3DDC97"/>
+    </g>
+    <rect x="104" y="318" width="120" height="10" rx="5" fill="#A7ADC6" fill-opacity=".45"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+﻿# Archive mit alten Bildern (Lizenz teils ungeklaert) - nicht veroeffentlichen
+_archiv-*/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS/Editor
+Thumbs.db
+.DS_Store
+.vscode/
+
