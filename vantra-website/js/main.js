@@ -52,6 +52,30 @@
     reveals.forEach((el) => el.classList.add("is-in"));
   }
 
+  // ---- Hero: Bild neigt sich leicht zur Maus (nur mit Maus, nicht bei reduzierter Bewegung) ----
+  const stage = document.getElementById("heroStage");
+  const heroEl = document.querySelector(".hero");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (stage && heroEl && fine && !calm) {
+    let raf = 0;
+    heroEl.addEventListener("pointermove", (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = heroEl.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.setProperty("--ry", (x * 9).toFixed(2) + "deg");
+        stage.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg");
+      });
+    });
+    heroEl.addEventListener("pointerleave", () => {
+      stage.style.setProperty("--ry", "0deg");
+      stage.style.setProperty("--rx", "0deg");
+    });
+  }
+
   // ---- FAQ: immer nur eine Antwort offen ----
   const details = document.querySelectorAll(".faq__list details");
   details.forEach((d) => d.addEventListener("toggle", () => {
