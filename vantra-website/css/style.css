@@ -535,3 +535,7 @@ img { display: block; max-width: 100%; }
   .process__list::before { transform: scaleX(1); transition: none; }
   .hero__badge { transform: none; }
 }
+
+/* Link in der Referenz-Karte */
+.case__link { display: inline-block; margin-top: 6px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold); transition: color .2s; }
+.case__link:hover, .case__link:focus-visible { color: var(--gold); }
