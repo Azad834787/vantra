@@ -74,3 +74,9 @@ Herkunft: Own work, HDR image of 3 images (1, 2 and 3)
 
 Datei:    img/case-startup.svg
 Eigene Illustration von Vantra Studio, keine Fremdrechte. (Foto folgt, sobald der Download möglich ist.)
+
+Datei:    img/logo.svg, img/logo-mark.svg, img/favicon.svg
+Eigene Gestaltung von Vantra Studio (Zeichen und Farbverläufe). Die Wortmarke ist aus der Schrift Syne (SIL Open Font License, siehe fonts/LICENSE-Syne.txt) in Pfade umgewandelt.
+
+Datei:    img/og-image.jpg
+Eigene Gestaltung von Vantra Studio, enthält img/leistung-strategie.jpg (CC0, siehe oben).

@@ -44,12 +44,108 @@
         const siblings = Array.from(entry.target.parentElement.children).filter((el) => el.classList.contains("reveal"));
         entry.target.style.transitionDelay = Math.min(siblings.indexOf(entry.target), 3) * 100 + "ms";
         entry.target.classList.add("is-in");
+        entry.target.addEventListener("transitionend", () => { entry.target.style.transitionDelay = ""; }, { once: true });
         io.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("is-in"));
+  }
+
+  // ---- Hero: Bild neigt sich leicht zur Maus (nur mit Maus, nicht bei reduzierter Bewegung) ----
+  const stage = document.getElementById("heroStage");
+  const heroEl = document.querySelector(".hero");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (stage && heroEl && fine && !calm) {
+    let raf = 0;
+    heroEl.addEventListener("pointermove", (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = heroEl.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.setProperty("--ry", (x * 9).toFixed(2) + "deg");
+        stage.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg");
+      });
+    });
+    heroEl.addEventListener("pointerleave", () => {
+      stage.style.setProperty("--ry", "0deg");
+      stage.style.setProperty("--rx", "0deg");
+    });
+  }
+
+  // ---- Lese-Fortschritt oben ----
+  const progress = document.getElementById("progress");
+  if (progress) {
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+    };
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  }
+
+  // ---- Zahlen zählen hoch, sobald sie sichtbar werden ----
+  const counters = document.querySelectorAll("[data-count]");
+  const noMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (counters.length && "IntersectionObserver" in window && !noMotion) {
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        co.unobserve(el);
+        const m = el.textContent.match(/^([+\-]?)(\d+)([\s\S]*)$/);
+        if (!m) return;
+        const target = parseInt(m[2], 10), start = performance.now(), dur = 1300;
+        const tick = (now) => {
+          const t = Math.min((now - start) / dur, 1);
+          el.textContent = m[1] + Math.round(target * (1 - Math.pow(1 - t, 3))) + m[3];
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = m[1] + "0" + m[3];
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => co.observe(el));
+  }
+
+  // ---- Hintergrundbilder bewegen sich beim Scrollen langsamer (Parallax) ----
+  const bgs = Array.from(document.querySelectorAll(".testimonial__bg, .contact__bg"));
+  if (bgs.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ticking = false;
+    const run = () => {
+      ticking = false;
+      bgs.forEach((img) => {
+        const box = img.parentElement.getBoundingClientRect();
+        if (box.bottom < -200 || box.top > window.innerHeight + 200) return;
+        const off = box.top + box.height / 2 - window.innerHeight / 2;
+        const limit = img.offsetHeight * 0.09;
+        img.style.setProperty("--py", Math.max(-limit, Math.min(limit, -off * 0.12)).toFixed(1) + "px");
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    run();
+  }
+
+  // ---- Spotlight auf Karten folgt der Maus ----
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".service, .step, .plan").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--mx");
+        card.style.removeProperty("--my");
+      });
+    });
   }
 
   // ---- FAQ: immer nur eine Antwort offen ----
