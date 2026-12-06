@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -10 1400 933" preserveAspectRatio="xMidYMin slice">
+  <!-- Eigene Grafik, Vantra Studio: Dienstleister-Website mit Terminbuchung. Keine Fremdrechte. -->
+  <defs>
+    <radialGradient id="g" cx="85%" cy="15%" r="70%"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="10%" cy="95%" r="60%"><stop offset="0" stop-color="#19C2F2" stop-opacity=".30"/><stop offset="1" stop-color="#19C2F2" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="-400" y="-200" width="1600" height="1300" fill="#0B1240"/>
+  <rect x="-400" y="-200" width="1600" height="1300" fill="url(#g)"/>
+  <rect x="-400" y="-200" width="1600" height="1300" fill="url(#g2)"/>
+  <!-- Terminkarte -->
+  <g transform="translate(260 90)">
+    <rect width="480" height="520" rx="26" fill="#111A52" stroke="#fff" stroke-opacity=".14"/>
+    <rect x="40" y="42" width="240" height="22" rx="7" fill="#F4F8FF"/>
+    <rect x="40" y="76" width="170" height="14" rx="7" fill="#19C2F2" fill-opacity=".8"/>
+    <g fill="#fff" fill-opacity=".10">
+      <rect x="40" y="130" width="56" height="48" rx="12"/><rect x="108" y="130" width="56" height="48" rx="12"/><rect x="176" y="130" width="56" height="48" rx="12"/><rect x="244" y="130" width="56" height="48" rx="12"/><rect x="312" y="130" width="56" height="48" rx="12"/><rect x="380" y="130" width="60" height="48" rx="12"/>
+      <rect x="40" y="190" width="56" height="48" rx="12"/><rect x="108" y="190" width="56" height="48" rx="12"/><rect x="244" y="190" width="56" height="48" rx="12"/><rect x="312" y="190" width="56" height="48" rx="12"/><rect x="380" y="190" width="60" height="48" rx="12"/>
+      <rect x="40" y="250" width="56" height="48" rx="12"/><rect x="108" y="250" width="56" height="48" rx="12"/><rect x="176" y="250" width="56" height="48" rx="12"/><rect x="312" y="250" width="56" height="48" rx="12"/><rect x="380" y="250" width="60" height="48" rx="12"/>
+    </g>
+    <rect x="176" y="190" width="56" height="48" rx="12" fill="#2043E8"/>
+    <rect x="244" y="250" width="56" height="48" rx="12" fill="#F5B63A"/>
+    <g fill="#fff"><rect x="188" y="208" width="32" height="10" rx="5"/></g>
+    <rect x="40" y="340" width="400" height="14" rx="7" fill="#fff" fill-opacity=".18"/>
+    <rect x="40" y="368" width="300" height="14" rx="7" fill="#fff" fill-opacity=".12"/>
+    <rect x="40" y="420" width="400" height="60" rx="30" fill="#2043E8"/>
+    <rect x="150" y="445" width="180" height="12" rx="6" fill="#fff"/>
+  </g>
+  <!-- Bestätigung -->
+  <g transform="translate(120 440)">
+    <circle cx="60" cy="60" r="60" fill="#12B886"/>
+    <path d="M32 62 l20 20 l40 -44" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(790 120) rotate(12)"><path d="M0 -26 C 3 -8 8 -3 26 0 C 8 3 3 8 0 26 C -3 8 -8 3 -26 0 C -8 -3 -3 -8 0 -26 Z" fill="#8B5CF6"/></g>
+</svg>
