@@ -80,3 +80,7 @@ Eigene Gestaltung von Vantra Studio (Zeichen und Farbverläufe). Die Wortmarke i
 
 Datei:    img/og-image.jpg
 Eigene Gestaltung von Vantra Studio, enthält img/leistung-strategie.jpg (CC0, siehe oben).
+
+Hinweis (Dezember 2026): img/leistung-wachstum.jpg (Statistics on a laptop) ist jetzt auch das Hero-Bild.
+img/anspruch.jpg (Chicago Loop Skyline) dient zusätzlich als dezente Skyline im Hero-Hintergrund.
+img/hero.jpg wird in der Leistungskarte "Wachstum" verwendet. Lizenzen unverändert, siehe Einträge oben.

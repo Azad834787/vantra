@@ -458,3 +458,80 @@ img { display: block; max-width: 100%; }
 @media (max-width: 1024px) {
   .services__grid .reveal:not(.is-in):nth-child(n), .process__list .reveal:not(.is-in):nth-child(n), .cases__grid .case--large.reveal:not(.is-in) { transform: translateY(30px); }
 }
+
+/* =====================================================================
+   Bewegung 2: mehr Animationen, nur transform/opacity (flüssig, GPU)
+   Animationen außerhalb des Bildschirms pausieren (.in-view per JS)
+   ===================================================================== */
+
+/* Hero: Skyline als ruhiger Hintergrund unten, wandert ganz langsam */
+.hero__sky { position: absolute; left: -4%; right: -4%; bottom: 0; height: 42%; opacity: .27; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%, #000 100%); }
+.hero__sky img { width: 110%; height: 100%; object-fit: cover; object-position: center 70%; animation: skyPan 46s ease-in-out infinite alternate; will-change: transform; }
+@keyframes skyPan { from { transform: translateX(0) scale(1.04); } to { transform: translateX(-9%) scale(1.04); } }
+.hero:not(.in-view) .hero__sky img, .hero:not(.in-view) .aurora, .hero:not(.in-view) .hero__badge { animation-play-state: paused; }
+
+/* Hero: kleines Wachstums-Abzeichen schwebt am Bild */
+.hero__badge { position: absolute; left: -22px; bottom: 34px; display: flex; align-items: center; gap: 12px; padding: 14px 20px 14px 14px; border-radius: 20px; background: rgba(255,255,255,.92); border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(8,17,58,.18); color: var(--head); font: 700 .95rem/1.25 var(--font); transform: translateZ(60px); animation: badgeIn .9s cubic-bezier(.16,.9,.24,1) 1.7s backwards, bob 5.5s ease-in-out 2.6s infinite; }
+.hero__badge svg { flex: none; width: 40px; height: 40px; padding: 9px; border-radius: 13px; color: #fff; background: linear-gradient(135deg, var(--mint), var(--cyan)); }
+@keyframes badgeIn { from { opacity: 0; transform: translate3d(-30px, 20px, 60px) scale(.9); } }
+@keyframes bob { 0%, 100% { transform: translate3d(0, 0, 60px); } 50% { transform: translate3d(0, -10px, 60px); } }
+
+/* Hero-Button: gelegentlicher Glanz */
+.hero__actions .btn--primary::after { animation: btnSweep 5.5s ease-in-out 3.2s infinite; }
+@keyframes btnSweep { 0%, 62% { transform: translateX(0); } 100% { transform: translateX(470%); } }
+
+/* Vertrauensleiste: Punkte poppen nacheinander auf */
+.trust.reveal { opacity: 1; transform: none; }
+.trust.reveal:not(.is-in) li { opacity: 0; transform: translateY(18px) scale(.96); }
+.trust li { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.9,.3,1.2); }
+.trust li:nth-child(2) { transition-delay: .1s; } .trust li:nth-child(3) { transition-delay: .2s; } .trust li:nth-child(4) { transition-delay: .3s; }
+.trust.is-in li svg { animation: iconPop .7s cubic-bezier(.2,.9,.3,1.4) backwards; }
+.trust.is-in li:nth-child(1) svg { animation-delay: .25s; } .trust.is-in li:nth-child(2) svg { animation-delay: .4s; } .trust.is-in li:nth-child(3) svg { animation-delay: .55s; } .trust.is-in li:nth-child(4) svg { animation-delay: .7s; }
+@keyframes iconPop { from { transform: scale(.3) rotate(-30deg); opacity: 0; } }
+
+/* Verlust-Bild: sehr langsamer Kamerazoom */
+.loss__img img { animation: zoomSlow 22s ease-in-out infinite alternate; }
+.loss:not(.in-view) .loss__img img { animation-play-state: paused; }
+@keyframes zoomSlow { from { transform: scale(1); } to { transform: scale(1.09); } }
+
+/* Abschnitte: weiche Farbkugeln treiben im Hintergrund */
+.services, .process, .pricing, .care, .faq { position: relative; isolation: isolate; overflow: clip; }
+.services::before, .process::before, .pricing::before, .care::before, .faq::before { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 520px; height: 520px; border-radius: 50%; will-change: transform; animation: floatBlob 18s ease-in-out infinite alternate; }
+.services::before { right: -180px; top: 8%; background: radial-gradient(circle, rgba(139,92,246,.13), transparent 68%); }
+.process::before  { left: -200px; top: 20%; background: radial-gradient(circle, rgba(25,194,242,.16), transparent 68%); animation-duration: 21s; }
+.pricing::before  { right: -160px; bottom: 6%; background: radial-gradient(circle, rgba(32,67,232,.12), transparent 68%); animation-duration: 24s; }
+.care::before     { left: -180px; bottom: 4%; background: radial-gradient(circle, rgba(245,182,58,.15), transparent 68%); }
+.faq::before      { right: -200px; top: 10%; background: radial-gradient(circle, rgba(18,184,134,.11), transparent 68%); animation-duration: 20s; }
+.services:not(.in-view)::before, .process:not(.in-view)::before, .pricing:not(.in-view)::before, .care:not(.in-view)::before, .faq:not(.in-view)::before { animation-play-state: paused; }
+@keyframes floatBlob { from { transform: translate(0, 0) scale(1); } to { transform: translate(-90px, 70px) scale(1.18); } }
+
+/* Ablauf: Verbindungslinie zeichnet sich, Zahlen poppen */
+.process__list { position: relative; }
+.process__list::before { content: ""; position: absolute; left: 12%; right: 12%; top: 69px; height: 3px; border-radius: 3px; z-index: 0; background: linear-gradient(90deg, var(--accent), var(--violet), var(--cyan)); transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(.3,.8,.2,1) .3s; opacity: .45; }
+.process.in-view .process__list::before { transform: scaleX(1); }
+.step { z-index: 1; }
+.step.is-in .step__num { animation: iconPop .7s cubic-bezier(.2,.9,.3,1.4) .25s backwards; }
+
+/* Paket-Hinweis wippt leicht, Überschriften bekommen einen weicheren Auftritt */
+.plan__badge { animation: badgeBob 3.8s ease-in-out infinite; }
+@keyframes badgeBob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-5px); } }
+.pricing:not(.in-view) .plan__badge { animation-play-state: paused; }
+.section__title.reveal:not(.is-in) { transform: translateY(24px) scale(.97); transform-origin: left center; }
+
+/* Tablet/Handy: schlanker, damit es flüssig bleibt */
+@media (max-width: 1024px) { .hero__badge { left: 10px; bottom: 16px; } }
+@media (max-width: 640px) {
+  .services::before, .process::before, .pricing::before, .care::before, .faq::before { display: none; }
+  .process__list::before { display: none; }
+  .hero__sky { opacity: .26; height: 34%; }
+  .hero__badge { padding: 10px 14px 10px 10px; font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__sky img, .hero__badge, .hero__actions .btn--primary::after, .loss__img img, .plan__badge,
+  .services::before, .process::before, .pricing::before, .care::before, .faq::before,
+  .trust.is-in li svg, .step.is-in .step__num { animation: none !important; }
+  .trust.reveal:not(.is-in) li { opacity: 1; transform: none; }
+  .process__list::before { transform: scaleX(1); transition: none; }
+  .hero__badge { transform: none; }
+}

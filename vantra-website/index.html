@@ -49,7 +49,7 @@
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
   <!-- Schriften werden lokal aus /fonts geladen (siehe css/style.css), keine Verbindung zu Google. -->
-  <link rel="preload" as="image" href="img/leistung-strategie.jpg">
+  <link rel="preload" as="image" href="img/leistung-wachstum.jpg">
   <link rel="preload" as="font" type="font/woff2" href="fonts/syne-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-400-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -82,6 +82,7 @@
   <section class="hero" id="top">
     <div class="hero__bg" aria-hidden="true">
       <span class="aurora aurora--1"></span><span class="aurora aurora--2"></span><span class="aurora aurora--3"></span>
+      <div class="hero__sky"><img src="img/anspruch.jpg" alt="" width="1280" height="720" decoding="async"></div>
     </div>
     <div class="container hero__grid">
       <div class="hero__content">
@@ -99,8 +100,12 @@
       <div class="hero__visual" id="heroVisual">
         <div class="hero__stage" id="heroStage">
           <div class="hero__frame">
-            <img class="hero__photo" src="img/leistung-strategie.jpg" alt="Aufgeklappter Laptop auf einem hellen Tisch mit farbigem Bildschirm" width="1280" height="720" fetchpriority="high">
+            <img class="hero__photo" src="img/leistung-wachstum.jpg" alt="Laptop mit Auswertung: Diagramme zeigen steigende Besucher- und Anfragezahlen" width="1280" height="720" fetchpriority="high">
             <span class="hero__shine" aria-hidden="true"></span>
+          </div>
+          <div class="hero__badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Eine Investition,<br>die wächst</span>
           </div>
         </div>
       </div>
@@ -110,7 +115,7 @@
   <!-- ============ VERTRAUEN ============ -->
   <section class="trustband" aria-label="Unsere Zusagen">
     <div class="container">
-      <ul class="trust">
+      <ul class="trust reveal">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Festpreis-Angebot<small>Kein Preis-Risiko</small></span></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Onepager in 7 Werktagen<small>Fester Liefertermin</small></span></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 19v-1a4 4 0 00-4-4H8a4 4 0 00-4 4v1M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 19v-1a4 4 0 00-3-3.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Persönliche Betreuung<small>Ein Ansprechpartner</small></span></li>
@@ -155,7 +160,7 @@
           <p>Blitzschnell, auf jedem Gerät. Änderungen? Kurze Nachricht genügt.</p>
         </article>
         <article class="service reveal">
-          <div class="service__img"><img src="img/leistung-wachstum.jpg" alt="Laptop mit Analyse-Dashboard und Diagrammen" loading="lazy" width="1280" height="912"></div>
+          <div class="service__img"><img src="img/hero.jpg" alt="Beleuchtete Laptop-Tastatur im Halbdunkel" loading="lazy" width="1280" height="720"></div>
           <h3>Wachstum</h3>
           <p>In Suchmaschinen gefunden werden. Und Besucher zu Kunden machen.</p>
         </article>

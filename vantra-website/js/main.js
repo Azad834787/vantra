@@ -53,6 +53,16 @@
     reveals.forEach((el) => el.classList.add("is-in"));
   }
 
+  // ---- Animationen nur laufen lassen, solange der Abschnitt sichtbar ist (spart Leistung) ----
+  if ("IntersectionObserver" in window) {
+    const live = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle("in-view", e.isIntersecting));
+    }, { rootMargin: "80px 0px 80px 0px" });
+    document.querySelectorAll(".hero, .loss, .services, .process, .pricing, .care, .faq").forEach((el) => live.observe(el));
+  } else {
+    document.querySelectorAll(".hero, .loss, .services, .process, .pricing, .care, .faq").forEach((el) => el.classList.add("in-view"));
+  }
+
   // ---- Hero: Bild neigt sich leicht zur Maus (nur mit Maus, nicht bei reduzierter Bewegung) ----
   const stage = document.getElementById("heroStage");
   const heroEl = document.querySelector(".hero");
