@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice">
+  <!-- Eigene Grafik, Vantra Studio: Hero-Hintergrund, wachsende Säulen und Kurve. Keine Fremdrechte. -->
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2043E8" stop-opacity=".30"/><stop offset="1" stop-color="#2043E8" stop-opacity=".04"/></linearGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".26"/><stop offset="1" stop-color="#8B5CF6" stop-opacity=".03"/></linearGradient>
+    <linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#19C2F2" stop-opacity="0"/><stop offset=".6" stop-color="#2043E8" stop-opacity=".7"/><stop offset="1" stop-color="#F5B63A"/></linearGradient>
+  </defs>
+  <g>
+    <rect x="60"   y="400" width="70" height="100" rx="10" fill="url(#b)"/>
+    <rect x="170"  y="370" width="70" height="130" rx="10" fill="url(#v)"/>
+    <rect x="280"  y="395" width="70" height="105" rx="10" fill="url(#b)"/>
+    <rect x="390"  y="340" width="70" height="160" rx="10" fill="url(#b)"/>
+    <rect x="500"  y="360" width="70" height="140" rx="10" fill="url(#v)"/>
+    <rect x="610"  y="300" width="70" height="200" rx="10" fill="url(#b)"/>
+    <rect x="720"  y="320" width="70" height="180" rx="10" fill="url(#b)"/>
+    <rect x="830"  y="260" width="70" height="240" rx="10" fill="url(#v)"/>
+    <rect x="940"  y="280" width="70" height="220" rx="10" fill="url(#b)"/>
+    <rect x="1050" y="210" width="70" height="290" rx="10" fill="url(#b)"/>
+    <rect x="1160" y="230" width="70" height="270" rx="10" fill="url(#v)"/>
+    <rect x="1270" y="160" width="70" height="340" rx="10" fill="url(#b)"/>
+    <rect x="1380" y="120" width="70" height="380" rx="10" fill="url(#b)"/>
+    <rect x="1490" y="90"  width="70" height="410" rx="10" fill="url(#v)"/>
+  </g>
+  <path d="M30 420 C 250 390 400 360 560 340 S 860 270 1010 250 S 1300 150 1570 70" fill="none" stroke="url(#l)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2400" stroke-dashoffset="0"/>
+  <circle cx="1570" cy="70" r="9" fill="#F5B63A"/>
+</svg>

@@ -84,3 +84,7 @@ Eigene Gestaltung von Vantra Studio, enthält img/leistung-strategie.jpg (CC0, s
 Hinweis (Dezember 2026): img/leistung-wachstum.jpg (Statistics on a laptop) ist jetzt auch das Hero-Bild.
 img/anspruch.jpg (Chicago Loop Skyline) dient zusätzlich als dezente Skyline im Hero-Hintergrund.
 img/hero.jpg wird in der Leistungskarte "Wachstum" verwendet. Lizenzen unverändert, siehe Einträge oben.
+
+Hinweis (Dezember 2026): Die Stadtbilder (anspruch.jpg, kontakt.jpg) und das Briefkasten-Foto (case-dienstleister.jpg) sind nicht mehr eingebunden.
+Ersetzt durch eigene Grafiken: img/bg-marke.svg, img/bg-hero.svg, img/case-dienstleister.svg (Vantra Studio, keine Fremdrechte).
+Die alten Bilddateien liegen noch im Ordner img/ und können gelöscht werden.
