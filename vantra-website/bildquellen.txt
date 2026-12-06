@@ -88,3 +88,7 @@ img/hero.jpg wird in der Leistungskarte "Wachstum" verwendet. Lizenzen unveränd
 Hinweis (Dezember 2026): Die Stadtbilder (anspruch.jpg, kontakt.jpg) und das Briefkasten-Foto (case-dienstleister.jpg) sind nicht mehr eingebunden.
 Ersetzt durch eigene Grafiken: img/bg-marke.svg, img/bg-hero.svg, img/case-dienstleister.svg (Vantra Studio, keine Fremdrechte).
 Die alten Bilddateien liegen noch im Ordner img/ und können gelöscht werden.
+
+Datei:    img/referenz-clean-am-main.jpg
+Inhalt:   Eigener Screenshot der Website https://clean-am-main.de (Referenzprojekt, von Vantra Studio umgesetzt)
+Hinweis:  Vor Veröffentlichung schriftliche Erlaubnis des Inhabers von Clean am Main einholen und aufbewahren.
