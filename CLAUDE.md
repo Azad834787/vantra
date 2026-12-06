@@ -42,3 +42,4 @@ Es gibt keine Installation, keinen Build, keine Tests und keinen Linter.
 3. Vor dem Abschluss prüfen: Seite lädt ohne Konsolenfehler, Layout auf Mobil und Desktop in Ordnung, keine kaputten Links oder Bildpfade.
 4. Am Ende eine kurze Zusammenfassung der Änderungen schreiben (PR-Beschreibung und Antwort im Chat).
 5. Nichts löschen oder überschreiben, was nicht zur Aufgabe gehört. Bei Unklarheit nachfragen.
+6. Merge-Erlaubnis: Der Inhaber (Azad834787) hat dauerhaft erlaubt, dass Pull Requests, die Claude für dieses Repo öffnet, ohne weitere Rückfrage per Merge in `main` übernommen werden. Weiterhin gilt: nie direkt auf `main` pushen, immer erst Branch und PR. Das gilt nicht für das Löschen von Branches/Dateien oder für Änderungen an Impressum und Datenschutz ohne ausdrücklichen Auftrag.
