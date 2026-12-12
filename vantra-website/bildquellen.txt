@@ -94,3 +94,6 @@ Die alten Bilddateien liegen noch im Ordner img/ und können gelöscht werden.
 Datei:    img/referenz-clean-am-main.jpg
 Inhalt:   Eigener Screenshot der Website https://clean-am-main.de (Referenzprojekt, von Vantra Studio umgesetzt)
 Hinweis:  Vor Veröffentlichung schriftliche Erlaubnis des Inhabers von Clean am Main einholen und aufbewahren.
+
+Hinweis (Dezember 2026): Der Sternen-Hintergrund (bg-marke.svg) und die Stadtfotos anspruch.jpg und kontakt.jpg wurden entfernt.
+Anspruch- und Kontaktbereich nutzen jetzt einen reinen CSS-Verlauf, ohne Bilddatei und ohne Animation.
