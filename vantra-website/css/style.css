@@ -230,6 +230,28 @@ img { display: block; max-width: 100%; }
 .testimonial__quote blockquote { color: #fff; text-shadow: 0 2px 28px rgba(8,17,58,.65); }
 .testimonial__quote figcaption { text-shadow: 0 1px 14px rgba(8,17,58,.7); color: #FFD27A; font-size: 1.1rem; font-weight: 600; }
 
+/* Anspruch + Diagramm nebeneinander */
+.testimonial { padding: 140px 0; text-align: left; }
+.testimonial__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
+.testimonial__grid .testimonial__quote { margin: 0; max-width: none; }
+.testimonial__grid .testimonial__quote blockquote { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+
+/* Balkendiagramm: Ladezeit vs. Absprungwahrscheinlichkeit */
+.speed { margin: 0; padding: 34px 34px 26px; border-radius: 24px; background: rgba(8,17,58,.62); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(4,8,32,.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.speed__title { margin: 0 0 8px; font: 700 1.35rem/1.25 var(--font-head); color: #fff; letter-spacing: -.01em; }
+.speed__sub { margin: 0 0 26px; font-size: 1rem; line-height: 1.5; color: #C9D2F5; }
+.speed__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.speed__bars li { display: grid; grid-template-columns: 58px minmax(0, 1fr) 72px; align-items: center; gap: 14px; }
+.speed__label { color: #E4E8FF; font-weight: 600; font-size: .95rem; }
+.speed__track { height: 28px; display: flex; align-items: center; border-left: 1px solid rgba(255,255,255,.35); }
+.speed__bar { display: block; height: 14px; width: 0; border-radius: 0 4px 4px 0; background: #14A8E0; /* Cyan, für dunklen Grund geprüft */ transition: width 1.1s cubic-bezier(.2,.9,.25,1) calc(.25s + var(--i) * 120ms), filter .2s; }
+.speed.is-in .speed__bar, .no-js .speed__bar { width: calc(var(--v) / 123 * 100%); }
+.speed__bars li:hover .speed__bar { filter: brightness(1.2); }
+.speed__val { font: 700 1.1rem/1 var(--font-head); color: #fff; text-align: right; white-space: nowrap; }
+.speed__src { margin: 22px 0 0; font-size: .85rem; color: #AEB8E0; }
+.speed__src a { color: #fff; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .speed__bar { transition: none; } }
+
 /* ---------- Ablauf ---------- */
 .process__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .step { padding: 40px 34px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: border-color .3s, transform .3s, box-shadow .3s; }
@@ -281,20 +303,27 @@ img { display: block; max-width: 100%; }
 /* ---------- Kontakt ---------- */
 .contact { overflow: hidden; isolation: isolate; margin: 0 24px 64px; border-radius: 40px; box-shadow: 0 30px 80px rgba(8,17,58,.20); }
 .contact__bg { object-position: center 40%; }
-.contact::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,17,58,.90) 0%, rgba(8,17,58,.68) 42%, rgba(32,67,232,.22) 100%), linear-gradient(180deg, rgba(8,17,58,.35) 0%, transparent 30%, rgba(8,17,58,.45) 100%); }
+/* Foto soll sichtbar bleiben: nur ein leichter Verlauf links für die Lesbarkeit, kein Muster */
+.contact::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,17,58,.72) 0%, rgba(8,17,58,.38) 45%, rgba(8,17,58,.10) 100%); }
 .contact__info h2, .contact__direct { text-shadow: 0 2px 24px rgba(8,17,58,.6); }
 .contact__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: center; }
 .contact h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); color: #fff; }
 
-.form { background: #fff; border-radius: 26px; padding: 44px; box-shadow: 0 30px 80px rgba(10,16,70,.35); }
-.form h3 { margin-bottom: 8px; }
-.form__hint { margin: 0 0 22px; font-size: .98rem; }
+/* Formular als Milchglas: das Foto scheint durch */
+.form { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); border-radius: 26px; padding: 44px; box-shadow: 0 30px 80px rgba(4,8,32,.35); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .form { background: rgba(8,17,58,.78); } }
+.form h3 { margin-bottom: 8px; color: #fff; }
+.form__hint { margin: 0 0 22px; font-size: .98rem; color: #E4E8FF; }
+.form__check span { color: #E4E8FF; }
+.form__check a { color: #fff; font-weight: 600; }
+.form .ok { color: #8FF0CC; }
+.form .err, .form .form__check.is-invalid span { color: #FFB3B4; }
 .contact__direct { color: #E4E8FF; font-size: 1.15rem; margin-top: 28px; }
 .contact__direct a { color: #fff; font-weight: 600; text-underline-offset: 4px; }
 .form input:not([type="checkbox"]), .form textarea {
   display: block; width: 100%; margin-bottom: 14px; padding: 17px 20px;
   font: 400 1.05rem var(--font); color: var(--head);
-  background: #F6F8FF; border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(255,255,255,.92); border: 1px solid rgba(255,255,255,.6); border-radius: 14px;
   transition: border-color .2s, box-shadow .2s, background .2s;
 }
 .form ::placeholder { color: #7480A3; }
@@ -341,7 +370,7 @@ img { display: block; max-width: 100%; }
    Responsive
    ========================================================== */
 @media (max-width: 1024px) {
-  .loss__grid, .contact__grid { grid-template-columns: 1fr; gap: 56px; }
+  .loss__grid, .contact__grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .hero { min-height: 0; padding: 120px 0 90px; }
   .hero__grid { grid-template-columns: 1fr; gap: 48px; }
   .hero__visual { max-width: 640px; }
@@ -384,6 +413,8 @@ img { display: block; max-width: 100%; }
   .services__grid, .cases__grid { grid-template-columns: 1fr; }
   .case--large { grid-column: auto; aspect-ratio: 4 / 3; }
   .testimonial { padding: 110px 0; }
+  .testimonial__grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .contact::after { background: linear-gradient(180deg, rgba(8,17,58,.70) 0%, rgba(8,17,58,.35) 40%, rgba(8,17,58,.25) 100%); }
   .form { padding: 30px 22px; }
   .plan, .plan--featured { padding-left: 26px; padding-right: 26px; }
   .footer { padding-bottom: 110px; }
@@ -448,7 +479,13 @@ img { display: block; max-width: 100%; }
 @media (max-width: 600px) {
   .testimonial, .contact { margin-left: 12px; margin-right: 12px; border-radius: 28px; }
   .contact { margin-bottom: 40px; }
-  .testimonial { padding: 120px 0; }
+  .testimonial { padding: 80px 0; }
+  .speed { padding: 24px 18px 20px; }
+  .speed__bars li { grid-template-columns: 50px minmax(0, 1fr) 64px; gap: 10px; }
+}
+/* Sehr schmale Handys: lange Wörter wie "Konkurrenz?" sollen nicht über den Rand laufen */
+@media (max-width: 380px) {
+  .contact h2 { font-size: 1.55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .testimonial__bg, .contact__bg { transform: none; }
