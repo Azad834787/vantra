@@ -204,10 +204,26 @@
   <section class="testimonial">
     <img class="testimonial__bg" src="img/bg-marke.svg" alt="" aria-hidden="true" loading="lazy" width="1600" height="1000">
     <span class="twinkle" style="--x:8%;--y:24%;--s:22px;--d:0s" aria-hidden="true"></span><span class="twinkle" style="--x:18%;--y:70%;--s:14px;--d:1.4s" aria-hidden="true"></span><span class="twinkle" style="--x:32%;--y:16%;--s:12px;--d:2.2s" aria-hidden="true"></span><span class="twinkle" style="--x:70%;--y:78%;--s:20px;--d:0.7s" aria-hidden="true"></span><span class="twinkle" style="--x:84%;--y:22%;--s:16px;--d:1.9s" aria-hidden="true"></span><span class="twinkle" style="--x:92%;--y:60%;--s:12px;--d:2.8s" aria-hidden="true"></span><span class="twinkle" style="--x:52%;--y:86%;--s:10px;--d:3.4s" aria-hidden="true"></span>
-    <div class="container">
+    <div class="container testimonial__grid">
       <figure class="testimonial__quote reveal">
         <blockquote>Wir bauen keine Websites zum Anschauen. Wir bauen Websites, die für dich arbeiten.</blockquote>
         <figcaption>Unser Anspruch</figcaption>
+      </figure>
+
+      <!-- Diagramm: Zahlen aus Google/SOASTA (2017), Absprungwahrscheinlichkeit mobil im Vergleich zu 1 Sekunde Ladezeit.
+           Werte nur mit Quelle ändern. --v = Wert in Prozent, Skala bis 123. -->
+      <figure class="speed reveal" aria-labelledby="speedTitle">
+        <figcaption>
+          <h3 class="speed__title" id="speedTitle">Jede Sekunde Ladezeit kostet Besucher.</h3>
+          <p class="speed__sub">So viel wahrscheinlicher verlassen Handy-Nutzer eine Seite, verglichen mit 1&nbsp;Sekunde Ladezeit:</p>
+        </figcaption>
+        <ul class="speed__bars">
+          <li style="--v:32;--i:0" title="3 Sekunden Ladezeit: 32 % höhere Absprungwahrscheinlichkeit"><span class="speed__label">3&nbsp;Sek.</span><span class="speed__track"><span class="speed__bar"></span></span><strong class="speed__val" data-count>+32&nbsp;%</strong></li>
+          <li style="--v:90;--i:1" title="5 Sekunden Ladezeit: 90 % höhere Absprungwahrscheinlichkeit"><span class="speed__label">5&nbsp;Sek.</span><span class="speed__track"><span class="speed__bar"></span></span><strong class="speed__val" data-count>+90&nbsp;%</strong></li>
+          <li style="--v:106;--i:2" title="6 Sekunden Ladezeit: 106 % höhere Absprungwahrscheinlichkeit"><span class="speed__label">6&nbsp;Sek.</span><span class="speed__track"><span class="speed__bar"></span></span><strong class="speed__val" data-count>+106&nbsp;%</strong></li>
+          <li style="--v:123;--i:3" title="10 Sekunden Ladezeit: 123 % höhere Absprungwahrscheinlichkeit"><span class="speed__label">10&nbsp;Sek.</span><span class="speed__track"><span class="speed__bar"></span></span><strong class="speed__val" data-count>+123&nbsp;%</strong></li>
+        </ul>
+        <p class="speed__src">Quelle: <a href="https://www.thinkwithgoogle.com/data/page-load-time-statistics" target="_blank" rel="noopener">Google/SOASTA, 2017</a></p>
       </figure>
     </div>
   </section>
@@ -374,7 +390,7 @@
 
   <!-- ============ KONTAKT / FINALER CTA ============ -->
   <section class="section contact" id="kontakt">
-    <img class="contact__bg" src="img/bg-marke.svg" alt="" aria-hidden="true" loading="lazy" width="1600" height="1000">
+    <img class="contact__bg" src="img/kontakt.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="896">
     <div class="container contact__grid">
       <div class="contact__info reveal">
         <h2>Dein nächster Kunde sucht gerade. Findet er dich – oder deine Konkurrenz?</h2>
