@@ -79,7 +79,7 @@ Datei:    img/logo.svg, img/logo-mark.svg, img/favicon.svg
 Eigene Gestaltung von Vantra Studio (Zeichen und Farbverläufe). Die Wortmarke ist aus der Schrift Syne (SIL Open Font License, siehe fonts/LICENSE-Syne.txt) in Pfade umgewandelt.
 
 Datei:    img/og-image.jpg
-Eigene Gestaltung von Vantra Studio, enthält img/leistung-strategie.jpg (CC0, siehe oben).
+Eigene Gestaltung von Vantra Studio (seit 13.12.2026 ohne Foto: Text, Logo und Angebotskarte, Schrift Inter, SIL Open Font License).
 
 Hinweis (Dezember 2026): img/leistung-wachstum.jpg (Statistics on a laptop) ist jetzt auch das Hero-Bild.
 img/anspruch.jpg (Chicago Loop Skyline) dient zusätzlich als dezente Skyline im Hero-Hintergrund.

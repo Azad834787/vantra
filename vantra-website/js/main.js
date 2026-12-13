@@ -190,10 +190,15 @@
         return;
       }
 
-      // Solange keine echte Formspree-ID eingetragen ist: nur Demo-Meldung
+      // Solange keine echte Formspree-ID eingetragen ist: Anfrage als vorausgefüllte E-Mail öffnen,
+      // damit keine Anfrage verloren geht.
       if (form.action.includes("DEINE-ID")) {
+        const data = new FormData(form);
+        const subject = "Anfrage Erstgespräch – " + (data.get("paket") || "Noch offen");
+        const body = "Name: " + data.get("name") + "\nE-Mail: " + data.get("email") + "\nInteresse: " + (data.get("paket") || "Noch offen") + "\n\n" + (data.get("nachricht") || "");
+        window.location.href = "mailto:hallo@vantra-studio.de?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
         status.className = "form__status ok";
-        status.textContent = "Demo-Modus: Bitte Formspree-ID in index.html eintragen.";
+        status.textContent = "Dein E-Mail-Programm öffnet sich mit deiner Anfrage. Bitte dort noch auf Senden tippen.";
         return;
       }
 
