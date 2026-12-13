@@ -286,9 +286,6 @@ img { display: block; max-width: 100%; height: auto; }
 .plan--featured .plan__time { background: rgba(255,255,255,.1); color: var(--cyan-light); }
 .plan--featured .plan__badge { position: absolute; }
 .plan__badge { position: absolute; top: -16px; left: 50%; z-index: 2; transform: translateX(-50%); background: var(--gold); color: #3A2A00; font-size: .9rem; font-weight: 600; padding: 7px 16px; border-radius: 999px; white-space: nowrap; }
-.plan__badge--intro { background: #0B7A57; color: #fff; }
-.plan__old, .offer__old { font-size: .45em; font-weight: 500; color: #8A94B8; letter-spacing: 0; text-decoration-thickness: 2px; }
-.plan__intro { margin: -4px 0 14px; font-size: .88rem; line-height: 1.4; color: var(--text); }
 .pricing__grid--care .plan__price { margin-bottom: 26px; }
 .care { background: var(--bg); }
 .pricing__note { text-align: center; margin: 48px auto 0; max-width: 720px; font-size: 1.02rem; }

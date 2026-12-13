@@ -157,10 +157,9 @@
   // ---- Kontaktformular: Hinweis passend zum gewählten Paket (Preise wie im Preisbereich) ----
   const hint = document.getElementById("paketHint");
   const hints = {
-    // REFERENZPREIS: zurück auf "Onepager ab 990 € zzgl. MwSt., ...", wenn die 5 Plätze vergeben sind
-    "Start": "<strong>Start:</strong> Referenzpreis ab 690 € statt 990 € zzgl. MwSt. für 5 Referenzprojekte, Festpreis, online in 7 Werktagen.",
-    "Business": "<strong>Business:</strong> ab 2.290 € zzgl. MwSt., verbindlicher Festpreis nach dem Gespräch.",
-    "Premium": "<strong>Premium:</strong> ab 4.490 € zzgl. MwSt., verbindlicher Festpreis nach dem Gespräch.",
+    "Start": "<strong>Start:</strong> Onepager ab 690 € zzgl. MwSt., Festpreis, online in 7 Werktagen.",
+    "Business": "<strong>Business:</strong> ab 1.490 € zzgl. MwSt., verbindlicher Festpreis nach dem Gespräch.",
+    "Premium": "<strong>Premium:</strong> ab 2.790 € zzgl. MwSt., verbindlicher Festpreis nach dem Gespräch.",
     "Betreuung": "<strong>Betreuung:</strong> ab 39 € pro Monat zzgl. MwSt.",
     "Noch offen": ""
   };
