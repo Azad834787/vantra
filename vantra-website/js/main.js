@@ -154,6 +154,24 @@
     });
   });
 
+  // ---- Kontaktformular: Hinweis passend zum gewählten Paket (Preise wie im Preisbereich) ----
+  const hint = document.getElementById("paketHint");
+  const hints = {
+    "Start": "<strong>Start:</strong> Onepager ab 990 € zzgl. MwSt., Festpreis, online in 7 Werktagen.",
+    "Business": "<strong>Business:</strong> ab 2.290 € zzgl. MwSt., verbindlicher Festpreis nach dem Gespräch.",
+    "Premium": "<strong>Premium:</strong> ab 4.490 € zzgl. MwSt., verbindlicher Festpreis nach dem Gespräch.",
+    "Betreuung": "<strong>Betreuung:</strong> ab 39 € pro Monat zzgl. MwSt.",
+    "Noch offen": ""
+  };
+  const showHint = () => {
+    if (!hint) return;
+    const on = planChips.find((c) => c.checked);
+    hint.innerHTML = on ? hints[on.value] || "" : "";
+  };
+  planChips.forEach((c) => c.addEventListener("change", showHint));
+  document.querySelectorAll("[data-plan]").forEach((btn) => btn.addEventListener("click", () => setTimeout(showHint, 0)));
+  showHint();
+
   // ---- Kontaktformular: Prüfung & Versand (Formspree) ----
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
