@@ -178,6 +178,14 @@
   if (form) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      // Spam-Falle: Menschen sehen dieses Feld nicht. Ist es ausgefüllt, war es ein Bot.
+      const trap = form.querySelector('[name="_gotcha"]');
+      if (trap && trap.value) {
+        form.reset();
+        status.className = "form__status ok";
+        status.textContent = "Danke! Wir melden uns so schnell wie möglich bei dir.";
+        return;
+      }
       let valid = true;
       form.querySelectorAll("[required]").forEach((field) => {
         const ok = field.type === "checkbox" ? field.checked : field.checkValidity() && field.value.trim() !== "";

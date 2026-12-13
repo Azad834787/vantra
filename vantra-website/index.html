@@ -527,9 +527,12 @@
         </ul>
         <img class="contact__art" src="img/kontakt-gespraech.svg" alt="Illustration: Kalender mit einem 30-Minuten-Erstgespräch und grünem Haken" width="520" height="300" loading="lazy" decoding="async">
       </div>
-      <!-- Formular: action durch eigenen Formspree-Endpoint ersetzen (https://formspree.io) -->
+      <!-- Formular: "DEINE-ID" durch die ID aus dem Formspree-Konto ersetzen (https://formspree.io, Formular anlegen, Ziel: hallo@vantra-studio.de).
+           Bis dahin öffnet das Formular eine vorausgefüllte E-Mail. _gotcha ist eine unsichtbare Spam-Falle für Bots. -->
       <form class="form reveal" id="contactForm" action="https://formspree.io/f/DEINE-ID" method="POST" novalidate>
         <h3>Kostenloses Erstgespräch</h3>
+        <input type="hidden" name="_subject" value="Neue Anfrage über vantra-studio.de">
+        <input type="text" name="_gotcha" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="chips">
           <legend>Woran hast du Interesse?</legend>
           <label><input type="radio" name="paket" value="Start"><span>Start</span></label>
