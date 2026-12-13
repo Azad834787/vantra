@@ -100,5 +100,7 @@ Inhalt:   Eigener Screenshot der mobilen Ansicht von https://clean-am-main.de (R
 Hinweis:  Wie oben: Erlaubnis des Inhabers von Clean am Main einholen.
 
 Nachtrag (13.12.2026, Relaunch): Auf der Startseite werden nur noch die beiden Clean-am-Main-Screenshots
-und Symbole (inline SVG) verwendet. Alle Stockfotos (u. a. kontakt.jpg, verlust.jpg, leistung-*.jpg,
-case-*.jpg, hero.jpg, bg-*.svg) sind nicht mehr eingebunden; die Dateien liegen noch im Ordner img/.
+und Symbole (inline SVG) verwendet. Alle Stockfotos (u. a. verlust.jpg, leistung-*.jpg,
+case-*.jpg, hero.jpg, bg-hero.svg) sind nicht mehr eingebunden; die Dateien liegen noch im Ordner img/.
+Hinweis (Dezember 2026): Der Sternen-Hintergrund (bg-marke.svg) und die Stadtfotos anspruch.jpg und kontakt.jpg wurden entfernt.
+Anspruch- und Kontaktbereich nutzen jetzt einen reinen CSS-Verlauf, ohne Bilddatei und ohne Animation.
