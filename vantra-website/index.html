@@ -516,6 +516,7 @@
           <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Antwortzeit<b>Innerhalb von 24 Stunden an Werktagen</b></span></li>
           <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Erstgespräch<b>30 Minuten, kostenlos und unverbindlich</b></span></li>
         </ul>
+        <img class="contact__art" src="img/kontakt-gespraech.svg" alt="Illustration: Kalender mit einem 30-Minuten-Erstgespräch und grünem Haken" width="520" height="300" loading="lazy" decoding="async">
       </div>
       <!-- Formular: action durch eigenen Formspree-Endpoint ersetzen (https://formspree.io) -->
       <form class="form reveal" id="contactForm" action="https://formspree.io/f/DEINE-ID" method="POST" novalidate>
@@ -528,6 +529,7 @@
           <label><input type="radio" name="paket" value="Betreuung"><span>Betreuung</span></label>
           <label><input type="radio" name="paket" value="Noch offen" checked><span>Noch offen</span></label>
         </fieldset>
+        <p class="form__hint" id="paketHint" aria-live="polite"></p>
         <div class="form__row">
           <div>
             <label for="fName">Name</label>
@@ -545,6 +547,7 @@
           <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage einverstanden.</span>
         </label>
         <button type="submit" class="btn btn--primary btn--lg btn--block">Erstgespräch anfragen</button>
+        <p class="form__promise">Kostenlos und unverbindlich. Antwort innerhalb von 24 Stunden an Werktagen.</p>
         <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>

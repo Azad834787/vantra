@@ -494,3 +494,12 @@ img { display: block; max-width: 100%; height: auto; }
   .progress { display: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Kontaktbereich: Bild, Paket-Hinweis, Zusage unter dem Button */
+.contact__art { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 36px; }
+.form__hint { min-height: 1.4em; margin: -8px 0 18px; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--head); font-size: .92rem; line-height: 1.4; }
+.form__hint:empty { display: none; }
+.form__hint strong { color: var(--accent); }
+.form__promise { margin: 12px 0 0; text-align: center; font-size: .86rem; color: var(--text); }
+@media (max-width: 1024px) { .contact__art { max-width: 340px; } }
+@media (max-width: 640px) { .contact__art { display: none; } }
