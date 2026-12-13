@@ -58,9 +58,9 @@
     const live = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle("in-view", e.isIntersecting));
     }, { rootMargin: "80px 0px 80px 0px" });
-    document.querySelectorAll(".hero, .loss, .services, .process, .pricing, .care, .faq").forEach((el) => live.observe(el));
+    document.querySelectorAll(".hero, .process").forEach((el) => live.observe(el));
   } else {
-    document.querySelectorAll(".hero, .loss, .services, .process, .pricing, .care, .faq").forEach((el) => el.classList.add("in-view"));
+    document.querySelectorAll(".hero, .process").forEach((el) => el.classList.add("in-view"));
   }
 
   // ---- Hero: Bild neigt sich leicht zur Maus (nur mit Maus, nicht bei reduzierter Bewegung) ----
@@ -144,10 +144,14 @@
     if (d.open) details.forEach((o) => { if (o !== d) o.open = false; });
   }));
 
-  // ---- Preis-Buttons: gewähltes Paket ins Formular übernehmen ----
-  const planField = document.getElementById("planField");
+  // ---- Preis-Buttons: gewähltes Paket im Formular vorauswählen ----
+  const planChips = Array.from(document.querySelectorAll('#contactForm input[name="paket"]'));
   document.querySelectorAll("[data-plan]").forEach((btn) => {
-    btn.addEventListener("click", () => { if (planField) planField.value = btn.dataset.plan; });
+    btn.addEventListener("click", () => {
+      const plan = btn.dataset.plan;
+      const chip = planChips.find((c) => c.value === plan || plan.indexOf(c.value) === 0);
+      if (chip) chip.checked = true;
+    });
   });
 
   // ---- Kontaktformular: Prüfung & Versand (Formspree) ----
