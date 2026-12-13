@@ -66,7 +66,6 @@
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
   <!-- Schriften werden lokal aus /fonts geladen (siehe css/style.css), keine Verbindung zu Google. -->
-  <link rel="preload" as="image" href="img/referenz-clean-am-main.jpg">
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-600-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-400-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -118,12 +117,23 @@
         </ul>
       </div>
 
-      <div class="hero__visual fx" style="--d:.45s">
+      <!-- Illustration: Entwurf einer Website auf Laptop und Handy, nur HTML/CSS (kein Kundenprojekt) -->
+      <div class="hero__visual fx" style="--d:.45s" role="img" aria-label="Illustration: Entwurf einer modernen Website auf Bildschirm und Handy">
         <div class="hero__stage" id="heroStage">
-          <figure class="browser">
-            <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span><i>clean-am-main.de</i></div>
-            <img src="img/referenz-clean-am-main.jpg" alt="Startseite von Clean am Main, Reinigungsservice in Frankfurt, gestaltet von Vantra Studio" width="1200" height="750" fetchpriority="high">
-          </figure>
+          <div class="browser" aria-hidden="true">
+            <div class="browser__bar"><span></span><span></span><span></span><i>deine-website.de</i></div>
+            <div class="mock">
+              <div class="mock__nav"><b class="mock__logo"></b><i></i><i></i><i></i><em></em></div>
+              <div class="mock__hero">
+                <div class="mock__copy"><i class="w90"></i><i class="w70 accent"></i><i class="thin w80"></i><i class="thin w60"></i><em></em></div>
+                <div class="mock__img"></div>
+              </div>
+              <div class="mock__cards"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="mphone" aria-hidden="true">
+            <div class="mphone__screen"><b></b><i class="w90"></i><i class="w70 accent"></i><i class="thin w80"></i><em></em><span class="mphone__img"></span></div>
+          </div>
           <div class="chip chip--a" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span><strong>7 Werktage</strong>bis zum Launch</span>
@@ -133,7 +143,6 @@
             <span><strong>Festpreis</strong>ab 990&nbsp;€ netto</span>
           </div>
         </div>
-        <p class="hero__caption">Live-Projekt: <a href="https://clean-am-main.de/" target="_blank" rel="noopener">Clean am Main</a></p>
       </div>
     </div>
   </section>
