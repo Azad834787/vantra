@@ -175,7 +175,7 @@ img { display: block; max-width: 100%; height: auto; }
 .offer__name { font-weight: 600; color: var(--head); font-size: .9rem; }
 .offer__badge { padding: 4px 10px; border-radius: 999px; background: #E7F8F1; color: #0B7A57; font-size: .74rem; font-weight: 700; letter-spacing: .02em; }
 .offer__price { margin-top: 10px !important; font-family: var(--font-num); font-weight: 700; font-size: 2.3rem; line-height: 1; letter-spacing: -.03em; color: var(--head); }
-.offer__price small { display: block; margin-top: 6px; font-family: var(--font); font-size: .8rem; font-weight: 500; letter-spacing: 0; color: var(--muted, #5B6690); }
+.offer__price small { display: block; margin-top: 6px; line-height: 1.35; font-family: var(--font); font-size: .8rem; font-weight: 500; letter-spacing: 0; color: var(--muted, #5B6690); }
 .offer__price .offer__from { display: inline; margin: 0; font-size: 1rem; font-weight: 600; color: var(--head); }
 .offer__label { margin-top: 14px !important; font-size: .76rem; font-weight: 500; color: #7A86B3; }
 .offer__time { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 !important; margin-top: 10px !important; list-style: none; font-size: .74rem; text-align: center; color: var(--text); }
@@ -286,6 +286,9 @@ img { display: block; max-width: 100%; height: auto; }
 .plan--featured .plan__time { background: rgba(255,255,255,.1); color: var(--cyan-light); }
 .plan--featured .plan__badge { position: absolute; }
 .plan__badge { position: absolute; top: -16px; left: 50%; z-index: 2; transform: translateX(-50%); background: var(--gold); color: #3A2A00; font-size: .9rem; font-weight: 600; padding: 7px 16px; border-radius: 999px; white-space: nowrap; }
+.plan__badge--intro { background: #0B7A57; color: #fff; }
+.plan__old, .offer__old { font-size: .45em; font-weight: 500; color: #8A94B8; letter-spacing: 0; text-decoration-thickness: 2px; }
+.plan__intro { margin: -4px 0 14px; font-size: .88rem; line-height: 1.4; color: var(--text); }
 .pricing__grid--care .plan__price { margin-bottom: 26px; }
 .care { background: var(--bg); }
 .pricing__note { text-align: center; margin: 48px auto 0; max-width: 720px; font-size: 1.02rem; }

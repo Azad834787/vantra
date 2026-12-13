@@ -134,8 +134,10 @@
           <!-- Angebotskarte: Preis, Zeitplan und Garantie auf einen Blick (häufigstes Muster der erfolgreichsten Festpreis-Anbieter).
                Werte nur zusammen mit dem Preis-Abschnitt ändern. -->
           <aside class="offer" aria-label="Paket Start auf einen Blick">
-            <div class="offer__head"><span class="offer__name">Paket Start · Onepager</span><span class="offer__badge">Festpreis</span></div>
-            <p class="offer__price"><small class="offer__from">ab</small> 990&nbsp;€ <small>netto, Einmalpreis · 1 Monat Hosting inklusive</small></p>
+            <!-- EINFÜHRUNGSPREIS (nur die ersten 5 Kunden): Wenn die 5 Plätze vergeben sind, hier, im Preis-Abschnitt,
+                 in der FAQ und in js/main.js (hints.Start) zurück auf 990 € stellen. Alle Stellen sind mit EINFÜHRUNGSPREIS markiert. -->
+            <div class="offer__head"><span class="offer__name">Start · Onepager</span><span class="offer__badge">Einführungspreis</span></div>
+            <p class="offer__price"><small class="offer__from">ab</small> 690&nbsp;€ <s class="offer__old" aria-label="statt 990 Euro">990&nbsp;€</s> <small>netto, Festpreis für die ersten 5 Kunden, danach 990&nbsp;€</small></p>
             <p class="offer__label">Beispiel ab Eingang deiner Inhalte:</p>
             <ol class="offer__time">
               <li><b>Tag 1–2</b>Entwurf</li>
@@ -147,6 +149,7 @@
               <li>Individuelles Design</li>
               <li>Mobil optimiert &amp; schnell</li>
               <li>Bei Google auffindbar</li>
+              <li>1 Monat Hosting inklusive</li>
             </ul>
             <p class="offer__guarantee"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3zM9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>50&nbsp;% erst bei Zufriedenheit</p>
           </aside>
@@ -320,9 +323,12 @@
       </div>
       <div class="pricing__grid">
         <article class="plan reveal">
+          <!-- EINFÜHRUNGSPREIS: Badge, 690 € und Hinweis entfernen, Preis zurück auf 990 € -->
+          <span class="plan__badge plan__badge--intro">Einführungspreis</span>
           <h3>Start</h3>
           <p class="plan__desc">Onepager für den schnellen, starken Auftritt.</p>
-          <p class="plan__price"><small>ab</small> 990&nbsp;€</p>
+          <p class="plan__price"><small>ab</small> 690&nbsp;€ <s class="plan__old" aria-label="statt 990 Euro">990&nbsp;€</s></p>
+          <p class="plan__intro">Für die ersten 5 Kunden. Im Gegenzug dürfen wir dein Projekt als Referenz zeigen. Danach gilt 990&nbsp;€.</p>
           <p class="plan__time">Online in 7 Werktagen</p>
           <ul>
             <li>Onepager mit individuellem Design</li>
@@ -475,6 +481,11 @@
         <h2 class="section__title reveal">Noch Fragen?</h2>
       </div>
       <div class="faq__list">
+        <!-- EINFÜHRUNGSPREIS: diese Frage entfernen, wenn die 5 Plätze vergeben sind -->
+        <details class="reveal">
+          <summary>Warum gibt es einen Einführungspreis?</summary>
+          <p>Vantra Studio ist neu, und wir möchten unsere ersten Projekte zeigen können. Deshalb bekommen die ersten 5 Kunden das Paket Start für 690&nbsp;€ statt 990&nbsp;€ netto. Im Gegenzug dürfen wir dein Projekt als Referenz zeigen. Leistung, Festpreis, Liefertermin und Zufriedenheits-Garantie sind genau dieselben.</p>
+        </details>
         <details class="reveal">
           <summary>Wie schnell bin ich online?</summary>
           <p>Du bekommst im Angebot einen festen Liefertermin. Er beginnt, sobald deine Texte und Bilder bei uns sind: Onepager 7 Werktage, Website mit bis zu 8 Seiten 10 Werktage, Website mit individueller Terminbuchung, Anbindungen und Animationen 15 Werktage.</p>
