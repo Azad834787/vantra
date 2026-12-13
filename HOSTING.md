@@ -1,41 +1,54 @@
 # Hosting und Go-live: vantra-studio.de
 
-Entscheidung (13.12.2026):
+Entscheidung (13.12.2026): fester Preis, kein Lockangebot, so wenig Kosten wie möglich.
 
 | Baustein | Anbieter | Kosten |
 |---|---|---|
+| Domain `vantra-studio.de` | INWX | 5,97 € pro Jahr (Stand 13.12.2026, Dauerpreis) |
 | Website | Cloudflare Pages (kostenlos, auch gewerblich erlaubt) | 0 € |
-| Domain und Postfach `hallo@vantra-studio.de` | IONOS | wenige Euro im Monat |
+| E-Mail `hallo@vantra-studio.de` | Cloudflare Email Routing (Weiterleitung an privates Postfach) | 0 € |
 | Kontaktformular | Formspree (Free: 50 Anfragen im Monat) | 0 € |
+
+Am 13.12.2026 war `vantra-studio.de` laut DENIC noch frei (`vantra.de` ist vergeben).
 
 Dieselbe Kombination eignet sich auch für Kundenseiten.
 
 ## Welche E-Mail für welches Konto?
 
-- **IONOS** und **Cloudflare**: mit einer privaten Adresse anlegen (z. B. Gmail), **nicht** mit `hallo@vantra-studio.de`.
-  Grund: Diese Konten verwalten Domain und DNS. Geht dort etwas kaputt, funktioniert auch das Postfach nicht mehr,
-  und eine Passwort-Zurücksetzung an `hallo@vantra-studio.de` käme nie an.
-- **Formspree**: mit `hallo@vantra-studio.de`, denn dorthin sollen die Anfragen gehen.
+- **INWX** und **Cloudflare**: mit deiner **privaten** Adresse anlegen, **nicht** mit `hallo@vantra-studio.de`.
+  Grund: Diese Konten steuern Domain und DNS. Geht dort etwas kaputt, kommt auch keine Mail an `hallo@` mehr an,
+  und eine Passwort-Zurücksetzung wäre unmöglich.
+- **Formspree**: mit `hallo@vantra-studio.de` (sobald die Weiterleitung läuft), dorthin gehen die Anfragen.
 - Überall die Zwei-Faktor-Anmeldung einschalten.
 
 ## Reihenfolge
 
-1. **IONOS**: Domain `vantra-studio.de` und ein E-Mail-Paket buchen, Postfach `hallo@vantra-studio.de` anlegen.
-   Im Kundencenter den Vertrag zur Auftragsverarbeitung (AVV) abschließen.
-2. **Cloudflare**: Konto anlegen → *Workers & Pages* → *Pages* → *Mit Git verbinden* → Repo `vantra` auswählen.
+1. **INWX** (https://www.inwx.de): Konto anlegen, `vantra-studio.de` registrieren. Keine Zusatzprodukte nötig.
+2. **Cloudflare** (https://dash.cloudflare.com/sign-up): Konto anlegen, *Domain hinzufügen* → `vantra-studio.de` (Free-Tarif).
+   Cloudflare zeigt zwei Nameserver an. Diese bei INWX für die Domain eintragen (Nameserver ändern).
+3. **Website**: In Cloudflare *Workers & Pages* → *Pages* → *Mit Git verbinden* → Repo `vantra`.
    - Framework: keins
    - Build-Befehl: leer lassen
    - Ausgabeverzeichnis: `vantra-website`
-3. **Domain verbinden**: In Cloudflare die Domain hinzufügen und bei IONOS die Nameserver auf die von Cloudflare umstellen.
-   Danach in Cloudflare bei *Pages → Custom domains* `vantra-studio.de` und `www.vantra-studio.de` eintragen.
-   Wichtig: Die MX-Einträge von IONOS in Cloudflare übernehmen, sonst kommen keine E-Mails mehr an.
-4. **Formspree**: Konto mit `hallo@vantra-studio.de` anlegen, neues Formular erstellen, die ID (z. B. `xabcdwxy`)
-   in `vantra-website/index.html` statt `DEINE-ID` eintragen. AVV bzw. DPA von Formspree abschließen.
-5. **Impressum und Datenschutz**: alle Angaben in [eckigen Klammern] ausfüllen, Hinweisboxen entfernen.
-6. **Umsatzsteuer**: Als Kleinunternehmer „zzgl. MwSt.“ auf der Startseite durch den passenden Hinweis ersetzen.
-7. **Test**: Formular abschicken, Mail muss ankommen. Seite auf Handy und Desktop öffnen.
+
+   Danach unter *Custom domains* `vantra-studio.de` und `www.vantra-studio.de` hinzufügen.
+4. **E-Mail**: In Cloudflare *Email* → *Email Routing* aktivieren, Regel `hallo@vantra-studio.de` → private Adresse.
+   Die Bestätigungs-Mail im privaten Postfach anklicken.
+5. **Formspree** (https://formspree.io/register): Konto mit `hallo@vantra-studio.de`, Formular anlegen,
+   ID (z. B. `xabcdwxy`) in `vantra-website/index.html` statt `DEINE-ID` eintragen. DPA von Formspree abschließen.
+6. **Verträge zur Auftragsverarbeitung**: bei Cloudflare (im Dashboard) und Formspree abschließen.
+7. **Impressum und Datenschutz**: alle Angaben in [eckigen Klammern] ausfüllen, Hinweisboxen entfernen.
+   In der Datenschutzerklärung den Anbieter deines privaten Postfachs eintragen.
+8. **Umsatzsteuer**: Als Kleinunternehmer „zzgl. MwSt.“ auf der Startseite durch den passenden Hinweis ersetzen.
+9. **Test**: Formular abschicken, Mail an `hallo@` schicken, Seite auf Handy und Desktop öffnen.
 
 Jeder Push auf `main` wird danach automatisch veröffentlicht.
+
+## Später: eigenes Postfach
+
+Mit der Weiterleitung kannst du Mails empfangen, aber nur von deiner privaten Adresse antworten.
+Für professionelle Antworten von `hallo@vantra-studio.de` später ein Postfach buchen
+(z. B. mailbox.org oder IONOS Mail) und die Datenschutzerklärung, Abschnitt 6, anpassen.
 
 ## Technische Hinweise
 
