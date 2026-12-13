@@ -148,10 +148,10 @@ img { display: block; max-width: 100%; height: auto; }
 .browser__bar i { flex: 1; max-width: 240px; margin: 0 auto; padding: 4px 12px; border-radius: 6px; background: rgba(255,255,255,.07); color: #AEB9E6; font: 500 .78rem/1.2 var(--font); font-style: normal; text-align: center; transform: translateX(-16px); }
 /* Illustration einer Website (reines HTML/CSS, bewusst kein Kundenprojekt) */
 .mock { display: flex; flex-direction: column; gap: 18px; aspect-ratio: 16 / 10; padding: 18px 22px 22px; background: #fff; }
-.mock i, .mock em, .mphone i, .mphone em, .mphone b { display: block; border-radius: 6px; }
-.mock i, .mphone i { height: 12px; background: #E3E8F6; transform-origin: left; animation: barIn .8s cubic-bezier(.2,.8,.2,1) .9s backwards; }
-.mock .thin, .mphone .thin { height: 8px; background: #EDF0F8; }
-.mock .accent, .mphone .accent { background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+.mock i, .mock em { display: block; border-radius: 6px; }
+.mock i { height: 12px; background: #E3E8F6; transform-origin: left; animation: barIn .8s cubic-bezier(.2,.8,.2,1) .9s backwards; }
+.mock .thin { height: 8px; background: #EDF0F8; }
+.mock .accent { background: linear-gradient(90deg, var(--accent), var(--cyan)); }
 .w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; }
 @keyframes barIn { from { transform: scaleX(0); } }
 .mock__nav { display: flex; align-items: center; gap: 12px; }
@@ -166,22 +166,29 @@ img { display: block; max-width: 100%; height: auto; }
 .mock__img { height: 100%; min-height: 110px; border-radius: 14px; background: radial-gradient(circle at 28% 30%, rgba(143,216,255,.9), transparent 55%), linear-gradient(135deg, #2043E8, #8B5CF6); }
 .mock__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .mock__cards span { height: 52px; border-radius: 10px; background: #F3F6FD; border: 1px solid #E6EBF7; }
-.mphone { position: absolute; left: -30px; bottom: -36px; width: 118px; padding: 6px; border-radius: 22px; background: #02061A; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 30px 60px rgba(0,0,0,.45); transform: translateZ(70px); }
-.mphone__screen { display: flex; flex-direction: column; gap: 7px; aspect-ratio: 9 / 18; padding: 12px 10px; border-radius: 16px; background: #fff; }
-.mphone b { width: 16px; height: 16px; margin-bottom: 4px; border-radius: 5px; background: linear-gradient(135deg, var(--accent), var(--cyan)); }
-.mphone i { height: 8px; }
-.mphone em { width: 70%; height: 18px; margin-top: 4px; border-radius: 999px; background: var(--accent); }
-.mphone__img { flex: 1; margin-top: 6px; border-radius: 10px; background: linear-gradient(135deg, #2043E8, #8B5CF6); }
-.chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 16px; background: #fff; color: var(--text); box-shadow: 0 20px 44px rgba(0,0,0,.30); font-size: .85rem; line-height: 1.25; transform: translateZ(50px); animation: bob 6s ease-in-out infinite; }
-.chip strong { display: block; color: var(--head); font-size: 1rem; }
-.chip svg { flex: none; width: 38px; height: 38px; padding: 8px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--cyan)); }
-.chip--a { right: -26px; bottom: 16%; }
-.chip--b { left: -30px; top: 14%; animation-delay: -3s; }
-.chip--b svg { background: linear-gradient(135deg, var(--mint), #2FD3A2); }
-@keyframes bob { 0%, 100% { transform: translate3d(0, 0, 50px); } 50% { transform: translate3d(0, -9px, 50px); } }
-.hero__caption { margin: 18px 0 0; text-align: center; font-size: .9rem; color: #95A2D4; }
-.hero__caption a { color: #fff; text-underline-offset: 3px; }
-.hero:not(.in-view) .chip { animation-play-state: paused; }
+/* Angebotskarte vor der Website-Illustration: Preis, Zeitplan, Garantie */
+.hero__stage { padding: 0 0 150px; }
+.hero__stage .browser { width: 90%; }
+.offer { position: absolute; right: -18px; bottom: 0; width: 292px; padding: 22px 22px 18px; border-radius: 20px; background: #fff; color: var(--text); box-shadow: 0 40px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.6); transform: translateZ(60px); font-size: .88rem; line-height: 1.35; }
+.offer p, .offer ol, .offer ul { margin: 0; }
+.offer__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.offer__name { font-weight: 600; color: var(--head); font-size: .9rem; }
+.offer__badge { padding: 4px 10px; border-radius: 999px; background: #E7F8F1; color: #0B7A57; font-size: .74rem; font-weight: 700; letter-spacing: .02em; }
+.offer__price { margin-top: 10px !important; font-family: var(--font-num); font-weight: 700; font-size: 2.3rem; line-height: 1; letter-spacing: -.03em; color: var(--head); }
+.offer__price small { display: block; margin-top: 6px; font-family: var(--font); font-size: .8rem; font-weight: 500; letter-spacing: 0; color: var(--muted, #5B6690); }
+.offer__price .offer__from { display: inline; margin: 0; font-size: 1rem; font-weight: 600; color: var(--head); }
+.offer__label { margin-top: 14px !important; font-size: .76rem; font-weight: 500; color: #7A86B3; }
+.offer__time { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 !important; margin-top: 10px !important; list-style: none; font-size: .74rem; text-align: center; color: var(--text); }
+.offer__time::before { content: ""; position: absolute; left: 12%; right: 12%; top: 6px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--mint)); }
+.offer__time li { position: relative; padding-top: 20px; }
+.offer__time li::before { content: ""; position: absolute; top: 0; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+.offer__time li.is-live::before { border-color: var(--mint); background: var(--mint); box-shadow: 0 0 0 4px rgba(18,184,134,.2); }
+.offer__time b { display: block; color: var(--head); font-weight: 600; }
+.offer__list { display: grid; gap: 6px; padding: 14px 0 0 !important; margin-top: 14px !important; border-top: 1px solid var(--line); list-style: none; }
+.offer__list li { position: relative; padding-left: 24px; }
+.offer__list li::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.offer__guarantee { display: flex; align-items: center; gap: 8px; margin-top: 14px !important; padding: 9px 12px; border-radius: 12px; background: #F2F5FF; color: var(--head); font-weight: 600; font-size: .82rem; }
+.offer__guarantee svg { flex: none; color: var(--accent); }
 
 /* ---------- Vertrauensleiste ---------- */
 .trustband { position: relative; z-index: 2; margin-top: -58px; }
@@ -390,9 +397,7 @@ img { display: block; max-width: 100%; height: auto; }
    Responsive
    ========================================================== */
 @media (max-width: 1100px) {
-  .chip--a { right: -12px; }
-  .chip--b { left: -12px; }
-  .mphone { left: -14px; }
+  .offer { right: -8px; }
 }
 
 @media (max-width: 1024px) {
@@ -444,15 +449,6 @@ img { display: block; max-width: 100%; height: auto; }
   .hero__actions .btn { width: 100%; }
   .btn--lg { padding: 18px 24px; font-size: 1.02rem; }
   .hero__checks { flex-direction: column; gap: 8px; }
-  .chip { padding: 9px 12px 9px 9px; font-size: .75rem; }
-  .chip strong { font-size: .88rem; }
-  .chip svg { width: 30px; height: 30px; padding: 6px; border-radius: 9px; }
-  .chip--a { right: -6px; bottom: -18px; }
-  .chip--b { left: -6px; top: -18px; }
-  .mphone { width: 80px; left: -6px; bottom: -28px; padding: 4px; border-radius: 16px; }
-  .mphone__screen { padding: 8px 7px; gap: 5px; border-radius: 12px; }
-  .mphone i { height: 6px; }
-  .mphone em { height: 12px; }
   .mock { padding: 12px 14px 14px; gap: 12px; }
   .mock__nav i { width: 24px; }
   .mock__nav em { width: 48px; height: 16px; }
@@ -461,6 +457,10 @@ img { display: block; max-width: 100%; height: auto; }
   .mock__copy em { height: 20px; margin-top: 10px; }
   .mock__img { min-height: 70px; }
   .mock__cards span { height: 30px; }
+  .hero__stage { padding: 0; }
+  .hero__stage .browser { width: 100%; }
+  .offer { position: relative; right: auto; width: auto; margin: -44px 10px 0; padding: 18px 18px 16px; }
+  .offer__price { font-size: 2rem; }
   .browser__bar { height: 30px; }
   .browser__bar i { font-size: .7rem; }
   .trust { grid-template-columns: 1fr; }
