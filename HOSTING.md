@@ -1,5 +1,7 @@
 # Hosting und Go-live: vantra-studio.de
 
+Schritt-für-Schritt-Checkliste mit Gewerbeanmeldung: [GO-LIVE-WORKFLOW.md](GO-LIVE-WORKFLOW.md)
+
 Entscheidung (13.12.2026): fester Preis, kein Lockangebot, so wenig Kosten wie möglich.
 
 | Baustein | Anbieter | Kosten |
