@@ -87,6 +87,56 @@
     });
   }
 
+  // ---- Hero: Scroll-Animation ----
+  // Die Beispiel-Website entsteht beim Scrollen: Entwurf, Umsetzung, Feedback, Online.
+  // Ohne JS oder mit "Bewegung reduzieren" bleibt der fertige Zustand stehen.
+  const visual = document.querySelector(".hero__visual");
+  if (stage && visual && !calm) {
+    const steps = stage.querySelectorAll(".offer__time li");
+    const grid = heroEl.querySelector(".hero__grid");
+    const wide = window.matchMedia("(min-width: 1025px)");
+    let start = 0, end = 1, ticking = false, lastStep = -1;
+    const measure = () => {
+      const vh = window.innerHeight;
+      // Desktop: Hero anheften, wenn der Inhalt in das Fenster passt
+      heroEl.classList.remove("is-pinned");
+      heroEl.style.height = "";
+      if (wide.matches && grid && grid.offsetHeight + 112 <= vh) {
+        heroEl.classList.add("is-pinned");
+        const dist = Math.round(vh * 0.75);
+        heroEl.style.height = (vh + dist) + "px";
+        start = heroEl.offsetTop;
+        end = start + dist;
+        return;
+      }
+      // Sonst: Fortschritt, während das Motiv durch das Fenster läuft
+      const top = visual.getBoundingClientRect().top + window.scrollY;
+      start = Math.max(0, top - vh * 0.85);
+      end = Math.max(start + vh * 0.4, top - vh * 0.15);
+    };
+    const render = () => {
+      ticking = false;
+      // bis 85 % der Strecke bauen, danach kurz im fertigen Zustand stehen
+      const p = Math.min(Math.max((window.scrollY - start) / ((end - start) * 0.85), 0), 1);
+      stage.style.setProperty("--p", p.toFixed(3));
+      const step = Math.min(3, Math.floor(p * 3 + 0.001));
+      if (step !== lastStep) {
+        lastStep = step;
+        stage.dataset.step = String(step);
+        steps.forEach((li, i) => li.classList.toggle("is-done", i <= step));
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(render); }
+    };
+    measure();
+    render();
+    stage.classList.add("is-scrub");
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => { measure(); onScroll(); });
+    window.addEventListener("load", () => { measure(); onScroll(); });
+  }
+
   // ---- Lese-Fortschritt oben ----
   const progress = document.getElementById("progress");
   if (progress) {
