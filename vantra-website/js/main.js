@@ -29,6 +29,9 @@
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
       document.body.style.overflow = open ? "hidden" : "";
+      // Inhalt hinter dem offenen Menü für Tastatur und Screenreader sperren
+      const main = document.getElementById("main");
+      if (main) main.inert = open;
     };
     burger.addEventListener("click", () => toggle(!nav.classList.contains("is-open")));
     nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));

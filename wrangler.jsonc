@@ -1,11 +1,13 @@
 // Konfiguration für Cloudflare Workers (statische Website, kein Build).
 // Cloudflare baut bei jedem Push auf main neu und führt "npx wrangler deploy" aus.
 // Veröffentlicht wird nur der Ordner vantra-website/, nicht der Rest des Repos.
+// html_handling "none": /impressum.html wird direkt ausgeliefert (keine Umleitung), passend zu Canonicals und Links.
 {
   "name": "vantra",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./vantra-website",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "html_handling": "none"
   }
 }

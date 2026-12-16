@@ -107,3 +107,6 @@ Anspruch- und Kontaktbereich nutzen jetzt einen reinen CSS-Verlauf, ohne Bilddat
 
 Datei:    img/kontakt-gespraech.svg
 Inhalt:   Eigene Grafik von Vantra Studio (Kalender mit Erstgespräch), keine Fremdrechte
+
+Datei:    img/apple-touch-icon.png
+Inhalt:  Eigene Grafik von Vantra Studio (App-Symbol, aus favicon.svg erzeugt), keine Fremdrechte
