@@ -32,17 +32,25 @@ Dieselbe Kombination eignet sich auch für Kundenseiten.
 
    Danach im Worker unter *Einstellungen* → *Domains & Routen* `vantra-studio.de` und `www.vantra-studio.de` hinzufügen.
    Vorher die alten DNS-Einträge der INWX-Parkseite (A-Records auf 185.181.104.242) löschen.
-4. **E-Mail**: In Cloudflare *Email* → *Email Routing* aktivieren, Regel `hallo@vantra-studio.de` → private Adresse.
-   Die Bestätigungs-Mail im privaten Postfach anklicken.
+4. **E-Mail** (erledigt am 16.12.2026): Email Routing aktiv, Regel `hallo@vantra-studio.de` → private Gmail-Adresse.
+   MX, SPF, DKIM und DMARC (`p=quarantine`) sind gesetzt. Die Catch-all-Regel ist deaktiviert, andere Adressen werden abgelehnt.
 5. **Formspree** (erledigt am 16.12.2026): Formular „Vantra Kontakt“, ID `xgayznwv`, ist in `index.html` eingetragen.
    Zieladresse vorerst die private Adresse, später in Formspree auf `hallo@vantra-studio.de` umstellen. DPA abschließen.
 6. **Verträge zur Auftragsverarbeitung**: bei Cloudflare (im Dashboard) und Formspree abschließen.
-7. **Impressum und Datenschutz**: alle Angaben in [eckigen Klammern] ausfüllen, Hinweisboxen entfernen.
-   In der Datenschutzerklärung den Anbieter deines privaten Postfachs eintragen.
-8. **Umsatzsteuer**: Als Kleinunternehmer „zzgl. MwSt.“ auf der Startseite durch den passenden Hinweis ersetzen.
+7. **Rechtstexte** (erledigt am 16.12.2026): Impressum, Datenschutz und AGB mit Widerrufsbelehrung sind online.
+   W-IdNr. ins Impressum eintragen, sobald das Finanzamt sie vergibt (nie die Steuernummer).
+8. **Umsatzsteuer** (erledigt): Preise als Endpreise mit Hinweis auf § 19 UStG.
 9. **Test**: Formular abschicken, Mail an `hallo@` schicken, Seite auf Handy und Desktop öffnen.
 
 Jeder Push auf `main` wird danach automatisch veröffentlicht.
+
+## Sicherheit und Google
+
+- **DNSSEC**: in Cloudflare aktiviert. Der DS-Eintrag muss noch bei INWX hinterlegt werden (Domain → DNSSEC), sonst wirkt es nicht.
+- **Google Search Console**: Domain-Property `vantra-studio.de`, bestätigt per TXT-Eintrag in Cloudflare (nicht löschen). Sitemap eingereicht.
+- **Nicht einschalten**, ohne die Datenschutzerklärung anzupassen: Bot Fight Mode, Web Analytics, Challenge-Seiten (setzen Cookies oder Skripte).
+- `.well-known/security.txt`: Ablaufdatum (`Expires`) jedes Jahr erneuern.
+- Zwei-Faktor-Anmeldung bei Cloudflare, INWX, GitHub, Formspree und Google einschalten.
 
 ## Später: eigenes Postfach
 
