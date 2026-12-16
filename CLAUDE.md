@@ -14,7 +14,8 @@ vantra-website/
   fonts/               Self-hosted Inter und Syne (woff2) + Lizenzdateien
   bildquellen.txt      Nachweis der Bildquellen (CC0)
   robots.txt, sitemap.xml
-  _headers             HTTP-Header für Cloudflare Pages (Hosting, siehe HOSTING.md)
+  _headers             HTTP-Header für Cloudflare (Hosting, siehe HOSTING.md)
+wrangler.jsonc         Cloudflare-Workers-Konfiguration: veröffentlicht nur vantra-website/
 _archiv-*/             Nur lokal, per .gitignore ausgeschlossen. Nie committen.
 ```
 
