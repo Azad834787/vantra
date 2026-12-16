@@ -10,8 +10,6 @@
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Syne"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/syne-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "Syne"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/syne-latin-800-normal.woff2") format("woff2"); }
 
 :root {
   --bg: #FFFFFF;
@@ -177,7 +175,7 @@ img { display: block; max-width: 100%; height: auto; }
 .offer__price { margin-top: 10px !important; font-family: var(--font-num); font-weight: 700; font-size: 2.3rem; line-height: 1; letter-spacing: -.03em; color: var(--head); }
 .offer__price small { display: block; margin-top: 6px; line-height: 1.35; font-family: var(--font); font-size: .8rem; font-weight: 500; letter-spacing: 0; color: var(--muted, #5B6690); }
 .offer__price .offer__from { display: inline; margin: 0; font-size: 1rem; font-weight: 600; color: var(--head); }
-.offer__label { margin-top: 14px !important; font-size: .76rem; font-weight: 500; color: #7A86B3; }
+.offer__label { margin-top: 14px !important; font-size: .76rem; font-weight: 500; color: #5F6B91; }
 .offer__time { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 !important; margin-top: 10px !important; list-style: none; font-size: .74rem; text-align: center; color: var(--text); }
 .offer__time::before { content: ""; position: absolute; left: 12%; right: 12%; top: 6px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--mint)); }
 .offer__time li { position: relative; padding-top: 20px; }
@@ -337,7 +335,7 @@ img { display: block; max-width: 100%; height: auto; }
 .form label small { font-weight: 400; color: var(--text); }
 .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form input:not([type="checkbox"]):not([type="radio"]), .form textarea { display: block; width: 100%; margin-bottom: 16px; padding: 15px 18px; font: 400 1rem var(--font); color: var(--head); background: #F6F8FE; border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s, box-shadow .2s, background .2s; }
-.form ::placeholder { color: #7D88AB; }
+.form ::placeholder { color: #5F6B91; }
 .form textarea { resize: vertical; }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 4px rgba(32,67,232,.14); }
 .chips { border: 0; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
