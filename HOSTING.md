@@ -27,7 +27,7 @@ Dieselbe Kombination eignet sich auch für Kundenseiten.
 2. **Cloudflare** (https://dash.cloudflare.com/sign-up): Konto anlegen, *Domain hinzufügen* → `vantra-studio.de` (Free-Tarif).
    Cloudflare zeigt zwei Nameserver an. Diese bei INWX für die Domain eintragen (Nameserver ändern).
 3. **Website** (angelegt am 16.12.2026): In Cloudflare *Workers & Pages* → *Erstellen* → *Mit Git verbinden* → Repo `vantra`,
-   Worker-Name `vantraz` (muss mit `name` in `wrangler.jsonc` übereinstimmen), Adresse https://vantraz.azadd1622.workers.dev. Build-Befehl leer, Deploy-Befehl `npx wrangler deploy` (Voreinstellung).
+   Worker-Name `vantra` (muss mit `name` in `wrangler.jsonc` übereinstimmen), Adresse https://vantra.azadd1622.workers.dev. Build-Befehl leer, Deploy-Befehl `npx wrangler deploy` (Voreinstellung).
    Welcher Ordner veröffentlicht wird, steht in `wrangler.jsonc` im Repo-Hauptordner (nur `vantra-website`).
 
    Danach im Worker unter *Einstellungen* → *Domains & Routen* `vantra-studio.de` und `www.vantra-studio.de` hinzufügen.
