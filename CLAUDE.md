@@ -7,7 +7,8 @@ Kein Framework, kein Build-Schritt, kein Backend.
 
 ```
 vantra-website/
-  index.html, impressum.html, datenschutz.html, 404.html
+  index.html, impressum.html, datenschutz.html, agb.html, 404.html
+  .well-known/security.txt  Kontakt für Sicherheitsmeldungen (Expires jährlich erneuern)
   css/style.css        Gesamtes Styling (CSS-Variablen, Mobile-first)
   js/main.js           Interaktionen (Header beim Scrollen, Sticky-CTA, ...), eine IIFE mit "use strict"
   img/                 Bilder (jpg, svg), og-image.jpg ist 1200x630

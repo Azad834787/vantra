@@ -1,10 +1,17 @@
-# Cloudflare Pages: HTTP-Header für alle Seiten (Sicherheit und Caching).
+# HTTP-Header für alle Seiten (Sicherheit und Caching). Wirkt auf Cloudflare Workers (statische Assets) und Pages.
+# Content-Security-Policy: Der sha256-Wert gehört zum kleinen Inline-Skript im <head> von index.html
+# (document.documentElement.classList.remove("no-js");). Wird dieses Skript geändert, muss der Hash neu berechnet werden.
+# Neue externe Dienste (z. B. Karten, Videos, Statistik) hier und in datenschutz.html ergänzen.
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-XwWdy3h8RLzX10dUs9n/fCAkQc+XFysyIb7c80Ymdkw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
