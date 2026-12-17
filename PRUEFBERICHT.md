@@ -5,7 +5,7 @@ Grundlage: [PRE-DEPLOY-PRUEFUNG.md](PRE-DEPLOY-PRUEFUNG.md)
 
 ## 1. Gesamturteil
 
-**Bereit nach Behebung der Blocker.** (Nachtrag 17.12.2026: Blocker 1 und 2 behoben, offen ist nur noch die Formspree-ID, siehe unten.) Technik, Ladezeit, SEO und Barrierefreiheit sind sehr gut.
+**Bereit nach Behebung der Blocker.** (Nachtrag 17.12.2026: Alle drei Blocker behoben. Impressum und Datenschutz ausgefüllt, Formspree-ID eingetragen, CSP aktiv. Nach dem Merge mit `main` erneut geprüft: keine Konsolenfehler mit CSP, axe 0 Verstöße auf allen Seiten, kein horizontales Scrollen bei 375 und 1440 px.) Technik, Ladezeit, SEO und Barrierefreiheit sind sehr gut.
 Es fehlen nur noch Angaben und Konten, die der Betreiber selbst liefern muss
 (Impressum, Datenschutz, Formspree, Gewerbeanmeldung, Verträge).
 

@@ -5,6 +5,14 @@ Stand: 15.12.2026. Abhaken mit `[x]`. Technische Details zu den Anbietern stehen
 **Grundregel:** Die Website geht erst nach der Gewerbeanmeldung live (Impressum und Preisangaben hängen davon ab).
 Bis dahin wird alles vorbereitet, aber nichts veröffentlicht.
 
+> **Aktueller Stand (17.12.2026, nach Merge von PR #25):**
+> Erledigt: Domain, Cloudflare, E-Mail-Weiterleitung `hallo@`, Formspree (ID eingetragen), Impressum, Datenschutz, AGB,
+> Sicherheits-Header mit CSP, Hosting über **Cloudflare Workers** (`wrangler.jsonc`, nicht Pages), Kleinunternehmer-Preisangaben,
+> Hero-Scroll-Animation, Favicons.
+> Offen: eigenes Foto als `vantra-website/img/DEIN-FOTO.jpg` (bisher nur vorbereitet), Gewerbeanmeldung und Fragebogen,
+> AV-Verträge Cloudflare/Formspree, Search Console und Unternehmensprofil, schriftliche Referenz-Freigabe Clean am Main.
+> Die Häkchen unten spiegeln den älteren Stand und dienen als Checkliste zum Nachhaken.
+
 ---
 
 ## Phase 1: Vor der Gewerbeanmeldung (sofort möglich)
