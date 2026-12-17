@@ -37,6 +37,7 @@ Später kannst du sie durch eine Geschäftsadresse ersetzen, etwa ein Büro oder
 
 ### Datenschutzerklärung
 - **Keine Cookies, kein Tracking** → du brauchst **keinen Cookie-Banner**. Das ist ein echter Vorteil, also bitte so lassen.
+- Besucherzahlen misst **Cloudflare Web Analytics**. Das kommt ohne Cookies aus und steht in Abschnitt 9 der Datenschutzerklärung.
 - Genannt sind alle Dienste, die Daten berühren: Cloudflare (Hosting und Mail-Weiterleitung), Formspree (Formular), Gmail (Postfach). Die Schriften laufen über den eigenen Server, nicht über Google.
 - **Goldene Regel:** Jeder neue Dienst muss **vorher** in die Datenschutzerklärung, zum Beispiel Google Analytics, Google Maps, YouTube-Videos, Calendly, Zoho Mail oder ein Chat-Widget. Sonst droht eine Abmahnung. Sag mir einfach Bescheid, ich trage es ein.
 
@@ -106,7 +107,7 @@ Bis Google die Seite zeigt, vergehen meist einige Tage bis Wochen. Gute Platzier
 1. **Google-Konto** anlegen (am besten mit `hallo@vantra-studio.de`), danach Search Console und Unternehmensprofil wie in Abschnitt 5.
 2. **Formspree:** Die Formular-ID **`xgayznwv` ist bereits eingetragen** und funktioniert im Test. Prüfe nur in deinem Formspree-Konto, ob das wirklich dein Formular ist. Wenn ja, ist nichts mehr zu tun.
    Schick dann eine echte Testanfrage über die Seite und schau, ob sie ankommt.
-3. **Zoho Mail** (echtes Postfach für `hallo@`). Beim Wechsel ändert sich Folgendes:
+3. **Zoho Mail** (echtes Postfach für `hallo@`), Schritt für Schritt in [ZOHO-MAIL-WORKFLOW.md](ZOHO-MAIL-WORKFLOW.md). Beim Wechsel ändert sich Folgendes:
    - Bei der Anmeldung das **EU-Rechenzentrum** wählen (zoho.eu).
    - Die MX-Einträge bei Cloudflare werden auf Zoho umgestellt, und Cloudflare Email Routing wird abgeschaltet. Beides gleichzeitig, sonst gehen Mails verloren.
    - **Danach muss ich Abschnitt 7 der Datenschutzerklärung von Gmail auf Zoho ändern.** Das ist die einzige Änderung, die dann noch an der Seite nötig ist.
