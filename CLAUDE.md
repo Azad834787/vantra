@@ -7,14 +7,16 @@ Kein Framework, kein Build-Schritt, kein Backend.
 
 ```
 vantra-website/
-  index.html, impressum.html, datenschutz.html, 404.html
+  index.html, impressum.html, datenschutz.html, agb.html, 404.html
+  .well-known/security.txt  Kontakt für Sicherheitsmeldungen (Expires jährlich erneuern)
   css/style.css        Gesamtes Styling (CSS-Variablen, Mobile-first)
   js/main.js           Interaktionen (Header beim Scrollen, Sticky-CTA, ...), eine IIFE mit "use strict"
   img/                 Bilder (jpg, svg), og-image.jpg ist 1200x630
   fonts/               Self-hosted Inter und Syne (woff2) + Lizenzdateien
   bildquellen.txt      Nachweis der Bildquellen (CC0)
   robots.txt, sitemap.xml
-  _headers             HTTP-Header für Cloudflare Pages (Hosting, siehe HOSTING.md)
+  _headers             HTTP-Header für Cloudflare (Hosting, siehe HOSTING.md)
+wrangler.jsonc         Cloudflare-Workers-Konfiguration: veröffentlicht nur vantra-website/
 _archiv-*/             Nur lokal, per .gitignore ausgeschlossen. Nie committen.
 ```
 

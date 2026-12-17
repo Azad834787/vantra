@@ -29,6 +29,9 @@
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
       document.body.style.overflow = open ? "hidden" : "";
+      // Inhalt hinter dem offenen Menü für Tastatur und Screenreader sperren
+      const main = document.getElementById("main");
+      if (main) main.inert = open;
     };
     burger.addEventListener("click", () => toggle(!nav.classList.contains("is-open")));
     nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));
@@ -207,10 +210,10 @@
   // ---- Kontaktformular: Hinweis passend zum gewählten Paket (Preise wie im Preisbereich) ----
   const hint = document.getElementById("paketHint");
   const hints = {
-    "Start": "<strong>Start:</strong> Onepager ab 690 €, Festpreis, online in 7 Werktagen.",
-    "Business": "<strong>Business:</strong> ab 1.490 €, verbindlicher Festpreis nach dem Gespräch.",
-    "Premium": "<strong>Premium:</strong> ab 2.790 €, verbindlicher Festpreis nach dem Gespräch.",
-    "Betreuung": "<strong>Betreuung:</strong> ab 39 € pro Monat.",
+    "Start": "<strong>Start:</strong> Onepager ab 690 € Festpreis (Endpreis), online in 7 Werktagen.",
+    "Business": "<strong>Business:</strong> ab 1.490 € (Endpreis), verbindlicher Festpreis nach dem Gespräch.",
+    "Premium": "<strong>Premium:</strong> ab 2.790 € (Endpreis), verbindlicher Festpreis nach dem Gespräch.",
+    "Betreuung": "<strong>Betreuung:</strong> ab 39 € pro Monat (Endpreis).",
     "Noch offen": ""
   };
   const showHint = () => {
