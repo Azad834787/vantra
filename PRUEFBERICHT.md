@@ -5,7 +5,7 @@ Grundlage: [PRE-DEPLOY-PRUEFUNG.md](PRE-DEPLOY-PRUEFUNG.md)
 
 ## 1. Gesamturteil
 
-**Bereit nach Behebung der Blocker.** Technik, Ladezeit, SEO und Barrierefreiheit sind sehr gut.
+**Bereit nach Behebung der Blocker.** (Nachtrag 17.12.2026: Blocker 1 und 2 behoben, offen ist nur noch die Formspree-ID, siehe unten.) Technik, Ladezeit, SEO und Barrierefreiheit sind sehr gut.
 Es fehlen nur noch Angaben und Konten, die der Betreiber selbst liefern muss
 (Impressum, Datenschutz, Formspree, Gewerbeanmeldung, Verträge).
 
@@ -83,3 +83,26 @@ Pull Request: https://github.com/Azad834787/vantra/pull/25 (Commit „Prüfung v
 | Erreichbarkeit der externen Quellen-Links (thinkwithgoogle.com, doi.org, Cloudflare, Formspree) | In dieser Umgebung gesperrt | Einmal im Browser anklicken |
 | Safari (WebKit) und Firefox | Nur Chromium installiert | Einmal am iPhone und in Firefox ansehen |
 | Search Console, Google-Unternehmensprofil | Konten noch nicht angelegt | Nach dem Livegang |
+
+## 7. Nachtrag 17.12.2026: Umsetzung nach Freigabe
+
+Der Betreiber hat alle Punkte freigegeben. Umgesetzt:
+
+| Nr. | Status |
+|---|---|
+| 1 Impressum | **behoben**: Name, Anschrift, Telefon eingetragen, USt-IdNr.-Zeile und § 18 MStV entfernt, Hinweisbox entfernt |
+| 2 Datenschutz | **behoben**: Verantwortlicher eingetragen, Gmail (Google Ireland, DPF) als Empfänger der Weiterleitung beschrieben, Hinweisbox entfernt |
+| 3 Formspree-ID | offen: Konto und ID nötig (bis dahin öffnet das Formular das E-Mail-Programm) |
+| 6 Referenz Clean am Main | **erledigt**: Zustimmung des Inhabers liegt vor (in `bildquellen.txt` und Impressum vermerkt), schriftlich festhalten empfohlen |
+| 7 CSP | **behoben**: Content-Security-Policy und Cross-Origin-Opener-Policy in `_headers`; im Browser mit allen Seiten und dem Formular-Versand getestet, keine Fehler |
+| 8 Icons | **behoben**: `apple-touch-icon.png` (180), `favicon-48.png`, `favicon-192.png` auf allen Seiten |
+| 9 Garantie | **behoben**: „Die genauen Bedingungen stehen in deinem Angebot.“ |
+| 10 § 18 MStV | **behoben**: entfernt |
+| 11 Aufsichtsbehörde | **behoben**: HBDI mit Anschrift ergänzt |
+| 12 „Wir“-Form | bewusst beibehalten: „Vantra Studio“ als Marke, „Du sprichst immer mit derselben Person“ stellt klar, dass es einen Ansprechpartner gibt |
+| 13 Ungenutzte Bilder | **behoben**: 12 Dateien gelöscht (in der Git-Historie weiter vorhanden) |
+| 14 Button-Typ | **behoben**; Inline-Styles bleiben (CSP erlaubt sie gezielt) |
+| 15 Druckansicht | **behoben**: `@media print` blendet alle Inhalte ein und Leisten aus |
+
+Nach der Umsetzung erneut geprüft: axe-core 0 Verstöße (375 und 1440 px), HTML gültig, keine Konsolenfehler mit aktiver CSP.
+Außerdem: veraltete Angabe `interest-cohort` aus `Permissions-Policy` entfernt (erzeugte eine Browser-Warnung), Sitemap-Datum aktualisiert.

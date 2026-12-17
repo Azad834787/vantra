@@ -53,18 +53,18 @@ Bis dahin wird alles vorbereitet, aber nichts veröffentlicht.
 
 ### Du schickst Claude
 
-- [ ] Postleitzahl der Anschrift
-- [ ] Okay, dass Wohnadresse und Handynummer ins Impressum dürfen (sonst: Adresse eines Impressum-Service)
-- [ ] Bestätigung Kleinunternehmer ja/nein
-- [ ] Anbieter deines privaten Postfachs (Gmail, GMX, Outlook …) für die Datenschutzerklärung
+- [x] Postleitzahl der Anschrift
+- [x] Okay, dass Wohnadresse und Handynummer ins Impressum dürfen (sonst: Adresse eines Impressum-Service)
+- [x] Bestätigung Kleinunternehmer ja/nein
+- [x] Anbieter deines privaten Postfachs (Gmail, GMX, Outlook …) für die Datenschutzerklärung
 - [ ] Formspree-Formular-ID
 - [ ] Welche vorbereiteten Erweiterungen mit live gehen
 
 ### Claude
 
-- [ ] Impressum ausfüllen, USt-ID-Zeile entfernen (falls keine vorhanden), Hinweisboxen entfernen
-- [ ] Datenschutzerklärung: Postfach-Anbieter eintragen, Platzhalter füllen, Hinweisboxen entfernen
-- [ ] Preise: Kleinunternehmer-Hinweis „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“
+- [x] Impressum ausfüllen, USt-ID-Zeile entfernen (falls keine vorhanden), Hinweisboxen entfernen
+- [x] Datenschutzerklärung: Postfach-Anbieter eintragen, Platzhalter füllen, Hinweisboxen entfernen
+- [x] Preise: Kleinunternehmer-Hinweis „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“
 - [ ] Formspree-ID in `vantra-website/index.html` statt `DEINE-ID`
 - [ ] Prüfung Desktop und Handy, Konsole, Links, Formular; danach PR und Merge in `main`
 

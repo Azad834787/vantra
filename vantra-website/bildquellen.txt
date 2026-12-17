@@ -107,3 +107,12 @@ Anspruch- und Kontaktbereich nutzen jetzt einen reinen CSS-Verlauf, ohne Bilddat
 
 Datei:    img/kontakt-gespraech.svg
 Inhalt:   Eigene Grafik von Vantra Studio (Kalender mit Erstgespräch), keine Fremdrechte
+
+Nachtrag (17.12.2026): Der Inhaber von Clean am Main hat der Nutzung als Referenz (Name, Screenshots, Link) zugestimmt.
+Empfehlung: Zustimmung zusätzlich kurz schriftlich (E-Mail oder WhatsApp) festhalten und aufbewahren.
+
+Nachtrag (17.12.2026, Prüfung vor dem Livegang): Die nicht mehr eingebundenen Dateien wurden aus img/ gelöscht:
+hero.jpg, verlust.jpg, leistung-strategie.jpg, leistung-entwicklung.jpg, leistung-wachstum.jpg,
+case-dienstleister.jpg, case-shop.jpg, case-dienstleister.svg, case-startup.svg, bg-hero.svg, logo-mark.svg,
+referenz-clean-am-main.jpg. Sie sind in der Git-Historie weiterhin vorhanden. Die Einträge oben bleiben als Nachweis stehen.
+Neu: img/apple-touch-icon.png (180×180), img/favicon-48.png, img/favicon-192.png, aus img/favicon.svg erzeugt (eigene Gestaltung).

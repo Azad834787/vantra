@@ -540,3 +540,9 @@ img { display: block; max-width: 100%; height: auto; }
 /* Desktop: Hero bleibt stehen, solange die Website "gebaut" wird (Höhe setzt main.js) */
 .hero.is-pinned { overflow: clip; padding: 0; }
 .hero.is-pinned .hero__grid { position: sticky; top: 0; align-content: center; min-height: 100vh; min-height: 100svh; padding-top: 88px; padding-bottom: 24px; }
+
+/* Druck: alle Inhalte sichtbar, ohne Animationen und feste Leisten */
+@media print {
+  .reveal, .fx { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .header, .sticky-cta, .progress { display: none !important; }
+}
