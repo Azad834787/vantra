@@ -15,7 +15,7 @@ An der Website selbst muss nur noch etwas geändert werden, wenn du einen neuen 
 | Code der Seite | GitHub, Repo `Azad834787/vantra` | Hier liegt die Website. Jede Änderung auf `main` geht automatisch online. | kostenlos |
 | Hosting | Cloudflare Workers | Liefert die Seite weltweit schnell und verschlüsselt aus | kostenlos |
 | Domain | INWX, DNS bei Cloudflare | `vantra-studio.de` | ca. 5–10 € im Jahr |
-| E-Mail `hallo@` | Cloudflare Email Routing | Leitet Mails an dein Gmail weiter (kein eigenes Postfach) | kostenlos |
+| E-Mail `hallo@` | Zoho Mail (Forever Free, EU) | Echtes Postfach: empfangen und senden als hallo@ | kostenlos |
 | Kontaktformular | Formspree, Formular-ID `xgayznwv` | Nimmt Anfragen an und schickt sie dir per Mail | kostenlos bis 50 Anfragen im Monat |
 
 Die Seite hat kein WordPress, keine Datenbank und keine Plugins, also gibt es auch nichts zu aktualisieren und kaum etwas, das gehackt werden kann.
@@ -23,10 +23,9 @@ Die eigentliche Schwachstelle sind deine **Konten**: Wer an GitHub oder Cloudfla
 
 ## 3. Kontaktweg: Wie eine Anfrage bei dir ankommt
 
-Kunde füllt das Formular aus → Formspree → Mail an `hallo@vantra-studio.de` → Cloudflare leitet weiter → dein Gmail.
+Kunde füllt das Formular aus → Formspree → Mail an `hallo@vantra-studio.de` → dein Zoho-Postfach.
 
-**Wichtig:** Wenn du aus Gmail antwortest, sieht der Kunde deine private Adresse, nicht `hallo@`.
-Genau das löst **Zoho Mail**: ein echtes Postfach für `hallo@`, aus dem du auch sendest. Was der Wechsel bedeutet, steht in Abschnitt 8.
+Du antwortest direkt aus Zoho (Web oder Zoho-Mail-App). Der Kunde sieht `hallo@vantra-studio.de`, nie deine private Adresse.
 
 ## 4. Rechtliches
 
@@ -38,7 +37,7 @@ Später kannst du sie durch eine Geschäftsadresse ersetzen, etwa ein Büro oder
 ### Datenschutzerklärung
 - **Keine Cookies, kein Tracking** → du brauchst **keinen Cookie-Banner**. Das ist ein echter Vorteil, also bitte so lassen.
 - Besucherzahlen misst **Cloudflare Web Analytics**. Das kommt ohne Cookies aus und steht in Abschnitt 9 der Datenschutzerklärung.
-- Genannt sind alle Dienste, die Daten berühren: Cloudflare (Hosting und Mail-Weiterleitung), Formspree (Formular), Gmail (Postfach). Die Schriften laufen über den eigenen Server, nicht über Google.
+- Genannt sind alle Dienste, die Daten berühren: Cloudflare (Hosting), Formspree (Formular), Zoho Mail (Postfach). Die Schriften laufen über den eigenen Server, nicht über Google.
 - **Goldene Regel:** Jeder neue Dienst muss **vorher** in die Datenschutzerklärung, zum Beispiel Google Analytics, Google Maps, YouTube-Videos, Calendly, Zoho Mail oder ein Chat-Widget. Sonst droht eine Abmahnung. Sag mir einfach Bescheid, ich trage es ein.
 
 ### AGB und Widerrufsbelehrung

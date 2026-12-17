@@ -8,7 +8,7 @@ Entscheidung (13.12.2026): fester Preis, kein Lockangebot, so wenig Kosten wie m
 |---|---|---|
 | Domain `vantra-studio.de` | INWX | 5,97 € pro Jahr (Stand 13.12.2026, Dauerpreis) |
 | Website | Cloudflare Workers, statische Assets (kostenlos, auch gewerblich erlaubt) | 0 € |
-| E-Mail `hallo@vantra-studio.de` | Cloudflare Email Routing (Weiterleitung an privates Postfach) | 0 € |
+| E-Mail `hallo@vantra-studio.de` | Zoho Mail Forever Free (echtes Postfach, EU-Rechenzentrum) | 0 € |
 | Kontaktformular | Formspree (Free: 50 Anfragen im Monat) | 0 € |
 
 Am 13.12.2026 war `vantra-studio.de` laut DENIC noch frei (`vantra.de` ist vergeben).
@@ -34,8 +34,9 @@ Dieselbe Kombination eignet sich auch für Kundenseiten.
 
    Danach im Worker unter *Einstellungen* → *Domains & Routen* `vantra-studio.de` und `www.vantra-studio.de` hinzufügen.
    Vorher die alten DNS-Einträge der INWX-Parkseite (A-Records auf 185.181.104.242) löschen.
-4. **E-Mail** (erledigt am 16.12.2026): Email Routing aktiv, Regel `hallo@vantra-studio.de` → private Gmail-Adresse.
-   MX, SPF, DKIM und DMARC (`p=quarantine`) sind gesetzt. Die Catch-all-Regel ist deaktiviert, andere Adressen werden abgelehnt.
+4. **E-Mail** (umgestellt am 17.12.2026): Postfach `hallo@vantra-studio.de` bei Zoho Mail (Tarif Forever Free, zoho.eu).
+   Cloudflare Email Routing ist abgeschaltet. DNS: MX `mx.zoho.eu` (10), `mx2.zoho.eu` (20), `mx3.zoho.eu` (50),
+   SPF `v=spf1 include:zohomail.eu ~all`, DKIM `zmail._domainkey`, DMARC unverändert (`p=quarantine`).
 5. **Formspree** (erledigt am 16.12.2026): Formular „Vantra Kontakt“, ID `xgayznwv`, ist in `index.html` eingetragen.
    Zieladresse vorerst die private Adresse, später in Formspree auf `hallo@vantra-studio.de` umstellen. DPA abschließen.
 6. **Verträge zur Auftragsverarbeitung**: bei Cloudflare (im Dashboard) und Formspree abschließen.
