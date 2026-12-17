@@ -502,3 +502,45 @@ img { display: block; max-width: 100%; height: auto; }
 .form__promise { margin: 12px 0 0; text-align: center; font-size: .86rem; color: var(--text); }
 @media (max-width: 1024px) { .contact__art { max-width: 340px; } }
 @media (max-width: 640px) { .contact__art { display: none; } }
+
+/* ---- Hero: Scroll-Animation (nur mit JS und ohne "Bewegung reduzieren").
+   Die Beispiel-Website entsteht beim Scrollen in den vier Schritten der Angebotskarte:
+   data-step 0 Entwurf (Skizze), 1 Umsetzung (Farbe), 2 Feedback, 3 Online. --p = Fortschritt 0..1 ---- */
+.browser__live, .mock__note { display: none; }
+.mock { position: relative; }
+.hero__stage.is-scrub .browser { transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--p, 1)) * 14deg)) scale(calc(.95 + var(--p, 1) * .05)); will-change: transform; }
+.hero__stage.is-scrub .offer { transform: translateZ(60px) translateY(calc((1 - var(--p, 1)) * 36px)); }
+.hero__stage.is-scrub .mock i, .hero__stage.is-scrub .mock em, .hero__stage.is-scrub .mock__logo,
+.hero__stage.is-scrub .mock__img, .hero__stage.is-scrub .mock__cards span { transition: background-color .5s ease, background-image .5s ease, outline-color .5s ease, box-shadow .5s ease; }
+.hero__stage.is-scrub[data-step="0"] .mock i, .hero__stage.is-scrub[data-step="0"] .mock em,
+.hero__stage.is-scrub[data-step="0"] .mock__logo, .hero__stage.is-scrub[data-step="0"] .mock__img,
+.hero__stage.is-scrub[data-step="0"] .mock__cards span { background: transparent; box-shadow: none; border-color: transparent; outline: 1.5px dashed #B9C3E3; outline-offset: -1.5px; }
+.hero__stage.is-scrub .mock__note { display: flex; align-items: center; gap: 6px; position: absolute; left: 22px; top: 44%; padding: 6px 10px; border-radius: 999px; background: #fff; color: #0B7A57; font: 600 .72rem/1 var(--font); white-space: nowrap; box-shadow: 0 8px 20px rgba(8,17,58,.25); opacity: 0; transform: translateY(8px) scale(.9); transform-origin: left; transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.hero__stage.is-scrub .mock__note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+.hero__stage.is-scrub[data-step="2"] .mock__note, .hero__stage.is-scrub[data-step="3"] .mock__note { opacity: 1; transform: none; }
+.hero__stage.is-scrub .browser__live { display: inline-flex; align-items: center; gap: 6px; position: absolute; right: 14px; padding: 3px 9px; border-radius: 999px; background: rgba(18,184,134,.18); color: #7BE7C0; font: 700 .7rem/1.2 var(--font); opacity: 0; transform: scale(.8); transition: opacity .35s ease, transform .35s ease; }
+.hero__stage.is-scrub .browser__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+.hero__stage.is-scrub[data-step="3"] .browser__live { opacity: 1; transform: scale(1); }
+.browser__bar { position: relative; }
+.hero__stage.is-scrub .offer__time::before { background: #E3E8F6; }
+.hero__stage.is-scrub .offer__time::after { content: ""; position: absolute; left: 12%; right: 12%; top: 6px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--mint)); transform-origin: left; transform: scaleX(var(--p, 1)); }
+.hero__stage.is-scrub .offer__time li { z-index: 1; color: #646E92; transition: color .3s ease; }
+.hero__stage.is-scrub .offer__time li::before { border-color: #D5DBEE; transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
+.hero__stage.is-scrub .offer__time li.is-done { color: var(--text); }
+.hero__stage.is-scrub .offer__time li.is-done::before { border-color: var(--accent); }
+.hero__stage.is-scrub .offer__time li.is-live:not(.is-done)::before { background: #fff; box-shadow: none; }
+.hero__stage.is-scrub .offer__time li.is-live.is-done::before { border-color: var(--mint); background: var(--mint); box-shadow: 0 0 0 4px rgba(18,184,134,.2); }
+@media (max-width: 600px) {
+  .hero__stage.is-scrub .offer { transform: translateZ(60px) translateY(calc((1 - var(--p, 1)) * 24px)); }
+  .hero__stage.is-scrub .browser__live { right: 10px; font-size: .62rem; }
+  .hero__stage.is-scrub .mock__note { left: 14px; font-size: .62rem; padding: 4px 8px; }
+}
+/* Desktop: Hero bleibt stehen, solange die Website "gebaut" wird (Höhe setzt main.js) */
+.hero.is-pinned { overflow: clip; padding: 0; }
+.hero.is-pinned .hero__grid { position: sticky; top: 0; align-content: center; min-height: 100vh; min-height: 100svh; padding-top: 88px; padding-bottom: 24px; }
+
+/* Druck: alle Inhalte sichtbar, ohne Animationen und feste Leisten */
+@media print {
+  .reveal, .fx { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .header, .sticky-cta, .progress { display: none !important; }
+}

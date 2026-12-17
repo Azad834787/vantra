@@ -78,12 +78,14 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
   <!-- Schriften werden lokal aus /fonts geladen (siehe css/style.css), keine Verbindung zu Google. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-600-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-400-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261216">
+  <link rel="stylesheet" href="css/style.css?v=20261217">
 </head>
 <body>
 
@@ -102,7 +104,7 @@
       <a href="#faq">FAQ</a>
       <a href="#kontakt" class="btn btn--primary nav__cta">Erstgespräch</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+    <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
       <span></span><span></span>
     </button>
   </div>
@@ -136,7 +138,7 @@
       <div class="hero__visual fx" style="--d:.45s">
         <div class="hero__stage" id="heroStage">
           <div class="browser" aria-hidden="true">
-            <div class="browser__bar"><span></span><span></span><span></span><i>deine-website.de</i></div>
+            <div class="browser__bar"><span></span><span></span><span></span><i>deine-website.de</i><b class="browser__live">Online</b></div>
             <div class="mock">
               <div class="mock__nav"><b class="mock__logo"></b><i></i><i></i><i></i><em></em></div>
               <div class="mock__hero">
@@ -144,6 +146,7 @@
                 <div class="mock__img"></div>
               </div>
               <div class="mock__cards"><span></span><span></span><span></span></div>
+              <span class="mock__note">Feedback umgesetzt</span>
             </div>
           </div>
           <!-- Angebotskarte: Preis, Zeitplan und Garantie auf einen Blick (häufigstes Muster der erfolgreichsten Festpreis-Anbieter).
@@ -604,6 +607,6 @@
 <!-- Sticky CTA für Mobilgeräte -->
 <a href="#kontakt" class="sticky-cta" id="stickyCta">Kostenloses Erstgespräch →</a>
 
-<script src="js/main.js?v=20261216"></script>
+<script src="js/main.js?v=20261217"></script>
 </body>
 </html>
