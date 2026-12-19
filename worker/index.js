@@ -6,7 +6,7 @@
 // Es wird nichts gespeichert: Die Anfrage geht nur als E-Mail an hallo@.
 
 const ZIEL = "hallo@vantra-studio.de";
-const ABSENDER = { email: "formular@vantra-studio.de", name: "Vantra Website" };
+const ABSENDER = { email: "formular@vantra-studio.de", name: "Vantra Studio" };
 const ERLAUBTE_HERKUNFT = ["https://vantra-studio.de", "https://www.vantra-studio.de"];
 const PAKETE = ["Start", "Business", "Premium", "Betreuung", "Noch offen"];
 const MAX_BYTES = 20000;

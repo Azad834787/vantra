@@ -16,7 +16,7 @@ An der Website selbst muss nur noch etwas geändert werden, wenn du einen neuen 
 | Hosting | Cloudflare Workers | Liefert die Seite weltweit schnell und verschlüsselt aus | kostenlos |
 | Domain | INWX, DNS bei Cloudflare | `vantra-studio.de` | ca. 5–10 € im Jahr |
 | E-Mail `hallo@` | Zoho Mail (Forever Free, EU) | Echtes Postfach: empfangen und senden als hallo@ | kostenlos |
-| Kontaktformular | Eigener Cloudflare Worker | Schickt jede Anfrage als „Vantra Website“ <formular@vantra-studio.de> an hallo@ | kostenlos |
+| Kontaktformular | Eigener Cloudflare Worker | Schickt jede Anfrage als „Vantra Studio“ <formular@vantra-studio.de> an hallo@ | kostenlos |
 
 Die Seite hat kein WordPress, keine Datenbank und keine Plugins, also gibt es auch nichts zu aktualisieren und kaum etwas, das gehackt werden kann.
 Die eigentliche Schwachstelle sind deine **Konten**: Wer an GitHub oder Cloudflare kommt, kann die Seite ändern. Deshalb überall die Zwei-Faktor-Anmeldung einschalten, bei GitHub, Cloudflare, INWX, Zoho und Google.
