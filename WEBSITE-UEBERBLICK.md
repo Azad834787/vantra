@@ -6,7 +6,7 @@ Stand: 17.12.2026, nach der letzten Gesamtprüfung.
 
 Die Website ist **technisch fertig und rechtlich vollständig aufgestellt**. In der Endprüfung wurden noch zwei Kleinigkeiten gefunden und behoben (siehe Abschnitt 9).
 Was noch offen ist, sind Dinge, die nur du selbst erledigen kannst: Konten, Verträge, Gewerbe, Foto.
-An der Website selbst muss nur noch etwas geändert werden, wenn du einen neuen Dienst einführst (zum Beispiel Zoho Mail) oder Inhalte ändern willst.
+An der Website selbst muss nur noch etwas geändert werden, wenn du einen neuen Dienst einführst (zum Beispiel einen neuen Mail-Anbieter) oder Inhalte ändern willst.
 
 ## 2. Wie die Seite funktioniert
 
@@ -15,17 +15,17 @@ An der Website selbst muss nur noch etwas geändert werden, wenn du einen neuen 
 | Code der Seite | GitHub, Repo `Azad834787/vantra` | Hier liegt die Website. Jede Änderung auf `main` geht automatisch online. | kostenlos |
 | Hosting | Cloudflare Workers | Liefert die Seite weltweit schnell und verschlüsselt aus | kostenlos |
 | Domain | INWX, DNS bei Cloudflare | `vantra-studio.de` | ca. 5–10 € im Jahr |
-| E-Mail `hallo@` | Zoho Mail (Forever Free, EU) | Echtes Postfach: empfangen und senden als hallo@ | kostenlos |
-| Kontaktformular | Eigener Cloudflare Worker | Schickt jede Anfrage als „Vantra Studio“ <formular@vantra-studio.de> an dein Gmail, ein Gmail-Filter leitet an hallo@ weiter | kostenlos |
+| E-Mail `hallo@` | Cloudflare Email Routing + Gmail + Brevo | Mails an hallo@ landen in Gmail, Antworten gehen als hallo@ über Brevo raus | kostenlos |
+| Kontaktformular | Eigener Cloudflare Worker | Schickt jede Anfrage als „Vantra Studio“ <formular@vantra-studio.de> direkt an dein Gmail | kostenlos |
 
 Die Seite hat kein WordPress, keine Datenbank und keine Plugins, also gibt es auch nichts zu aktualisieren und kaum etwas, das gehackt werden kann.
 Die eigentliche Schwachstelle sind deine **Konten**: Wer an GitHub oder Cloudflare kommt, kann die Seite ändern. Deshalb überall die Zwei-Faktor-Anmeldung einschalten, bei GitHub, Cloudflare, INWX, Zoho und Google.
 
 ## 3. Kontaktweg: Wie eine Anfrage bei dir ankommt
 
-Kunde füllt das Formular aus → Cloudflare (eigener Worker) → Mail von `formular@vantra-studio.de` an `hallo@vantra-studio.de` → dein Zoho-Postfach.
+Kunde füllt das Formular aus → Cloudflare (eigener Worker) → Mail von `formular@vantra-studio.de` → dein Gmail.
 
-Du antwortest direkt aus Zoho (Web oder Zoho-Mail-App). Der Kunde sieht `hallo@vantra-studio.de`, nie deine private Adresse.
+Du antwortest direkt aus Gmail mit Absender `hallo@vantra-studio.de` (Versand über Brevo). Der Kunde sieht nie deine private Adresse.
 
 ## 4. Rechtliches
 
@@ -37,8 +37,8 @@ Später kannst du sie durch eine Geschäftsadresse ersetzen, etwa ein Büro oder
 ### Datenschutzerklärung
 - **Keine Cookies, kein Tracking** → du brauchst **keinen Cookie-Banner**. Das ist ein echter Vorteil, also bitte so lassen.
 - Besucherzahlen misst **Cloudflare Web Analytics**. Das kommt ohne Cookies aus und steht in Abschnitt 9 der Datenschutzerklärung.
-- Genannt sind alle Dienste, die Daten berühren: Cloudflare (Hosting und Formular-Versand), Zoho Mail (Postfach). Die Schriften laufen über den eigenen Server, nicht über Google.
-- **Goldene Regel:** Jeder neue Dienst muss **vorher** in die Datenschutzerklärung, zum Beispiel Google Analytics, Google Maps, YouTube-Videos, Calendly, Zoho Mail oder ein Chat-Widget. Sonst droht eine Abmahnung. Sag mir einfach Bescheid, ich trage es ein.
+- Genannt sind alle Dienste, die Daten berühren: Cloudflare (Hosting und Formular-Versand), Gmail (Postfach), Brevo (Versand). Die Schriften laufen über den eigenen Server, nicht über Google.
+- **Goldene Regel:** Jeder neue Dienst muss **vorher** in die Datenschutzerklärung, zum Beispiel Google Analytics, Google Maps, YouTube-Videos, Calendly, ein neuer Mail-Anbieter oder ein Chat-Widget. Sonst droht eine Abmahnung. Sag mir einfach Bescheid, ich trage es ein.
 
 ### AGB und Widerrufsbelehrung
 - Die AGB regeln Angebot, Abnahme, Zahlung (50 % / 50 %), Nutzungsrechte und Haftung. Verbindlich ist für jeden Kunden das Angebot, das du ihm schickst. Verweise darin auf die AGB.
@@ -59,9 +59,9 @@ Danach kommt der Fragebogen zur steuerlichen Erfassung über ELSTER.
 Dein Onkel hat zugestimmt. Halte das kurz **schriftlich** fest, eine WhatsApp-Nachricht reicht („Ja, Vantra darf meine Seite als Referenz zeigen“). So verlangt es auch § 8 Abs. 4 deiner eigenen AGB.
 
 ### Verträge zur Auftragsverarbeitung (AV-Verträge)
-In der Datenschutzerklärung steht, dass mit Cloudflare und Zoho solche Verträge bestehen. **Das muss auch stimmen:**
+In der Datenschutzerklärung steht, dass mit Cloudflare und Brevo solche Verträge bestehen. **Das muss auch stimmen:**
 - **Cloudflare:** Der Vertrag ist automatisch Teil der Nutzungsbedingungen. Du musst nichts tun, kannst ihn aber im Dashboard als PDF herunterladen und ablegen.
-- **Zoho:** Den AV-Vertrag in den Zoho-Kontoeinstellungen (Datenschutz) digital unterschreiben und ablegen.
+- **Brevo:** Den AV-Vertrag (DPA) im Brevo-Konto unter den Einstellungen bzw. Sicherheit/Datenschutz abschließen und ablegen.
 
 ### Was die Seite nicht ist
 Die Texte sind sorgfältig erstellt, aber keine Anwaltsprüfung. Eine kurze Prüfung bei der IHK (für Mitglieder oft kostenlos) gibt dir zusätzliche Sicherheit.
@@ -94,7 +94,7 @@ Bis Google die Seite zeigt, vergehen meist einige Tage bis Wochen. Gute Platzier
 
 | Wann | Was |
 |---|---|
-| Neuer Dienst (Analytics, Maps, Zoho, …) | Datenschutzerklärung und Sicherheitsregeln anpassen, **vorher** |
+| Neuer Dienst (Analytics, Maps, Mail, …) | Datenschutzerklärung und Sicherheitsregeln anpassen, **vorher** |
 | Preise ändern | Preisbereich, FAQ und die Daten für Google mit anpassen |
 | Formular-Mail kommt nicht an | Cloudflare → Workers → vantra → Logs ansehen; Zieladresse hallo@ muss in Cloudflare bestätigt sein |
 | Dezember 2027 | security.txt erneuern |
@@ -105,14 +105,9 @@ Bis Google die Seite zeigt, vergehen meist einige Tage bis Wochen. Gute Platzier
 
 1. **Google-Konto** anlegen (am besten mit `hallo@vantra-studio.de`), danach Search Console und Unternehmensprofil wie in Abschnitt 5.
 2. **Kontaktformular:** läuft über den eigenen Worker (`worker/index.js`) und schickt jede Anfrage als `formular@vantra-studio.de` an `hallo@`. Formspree wird nicht mehr gebraucht.
-   Schick nach jeder Änderung eine Testanfrage über die Seite und schau, ob sie in Zoho ankommt.
-3. **Zoho Mail** (echtes Postfach für `hallo@`), Schritt für Schritt in [ZOHO-MAIL-WORKFLOW.md](ZOHO-MAIL-WORKFLOW.md). Beim Wechsel ändert sich Folgendes:
-   - Bei der Anmeldung das **EU-Rechenzentrum** wählen (zoho.eu).
-   - Die MX-Einträge bei Cloudflare werden auf Zoho umgestellt, und Cloudflare Email Routing wird abgeschaltet. Beides gleichzeitig, sonst gehen Mails verloren.
-   - **Danach muss ich Abschnitt 7 der Datenschutzerklärung von Gmail auf Zoho ändern.** Das ist die einzige Änderung, die dann noch an der Seite nötig ist.
-   - Mit Zoho den AV-Vertrag (DPA) abschließen.
+3. **E-Mail** (umgestellt am 19.12.2026, Zoho wird nicht mehr genutzt): Mails an `hallo@` leitet Cloudflare an Gmail weiter. In Gmail ist „Senden als hallo@“ über Brevo eingerichtet. Brevo-AV-Vertrag abschließen.
 4. **Foto** für den Abschnitt „Über mich“ schicken.
-5. Zwei-Faktor-Anmeldung überall einschalten, AV-Vertrag mit Zoho abschließen, Referenz-Freigabe schriftlich festhalten.
+5. Zwei-Faktor-Anmeldung überall einschalten, AV-Vertrag mit Brevo abschließen, Referenz-Freigabe schriftlich festhalten.
 6. Gewerbe anmelden, dann ELSTER-Fragebogen.
 
 ## 9. Was in der Endprüfung geprüft wurde

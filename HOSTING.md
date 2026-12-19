@@ -8,7 +8,7 @@ Entscheidung (13.12.2026): fester Preis, kein Lockangebot, so wenig Kosten wie m
 |---|---|---|
 | Domain `vantra-studio.de` | INWX | 5,97 € pro Jahr (Stand 13.12.2026, Dauerpreis) |
 | Website | Cloudflare Workers, statische Assets (kostenlos, auch gewerblich erlaubt) | 0 € |
-| E-Mail `hallo@vantra-studio.de` | Zoho Mail Forever Free (echtes Postfach, EU-Rechenzentrum) | 0 € |
+| E-Mail `hallo@vantra-studio.de` | Empfang: Cloudflare Email Routing → Gmail. Senden als hallo@: Gmail über Brevo-SMTP (Free, 300/Tag) | 0 € |
 | Kontaktformular | Eigener Worker + Cloudflare Email Service (an bestätigte Adresse hallo@) | 0 € |
 
 Am 13.12.2026 war `vantra-studio.de` laut DENIC noch frei (`vantra.de` ist vergeben).
@@ -33,12 +33,12 @@ Dieselbe Kombination eignet sich auch für Kundenseiten.
 
    Danach im Worker unter *Einstellungen* → *Domains & Routen* `vantra-studio.de` und `www.vantra-studio.de` hinzufügen.
    Vorher die alten DNS-Einträge der INWX-Parkseite (A-Records auf 185.181.104.242) löschen.
-4. **E-Mail** (umgestellt am 17.12.2026): Postfach `hallo@vantra-studio.de` bei Zoho Mail (Tarif Forever Free, zoho.eu).
-   Cloudflare Email Routing ist abgeschaltet. DNS: MX `mx.zoho.eu` (10), `mx2.zoho.eu` (20), `mx3.zoho.eu` (50),
-   SPF `v=spf1 include:zohomail.eu ~all`, DKIM `zmail._domainkey`, DMARC unverändert (`p=quarantine`).
+4. **E-Mail** (umgestellt am 19.12.2026, vorher Zoho): Cloudflare Email Routing leitet `hallo@` an Gmail weiter
+   (MX route1-3.mx.cloudflare.net, SPF `include:_spf.mx.cloudflare.net`, DKIM `cf2024-1`, von Cloudflare verwaltet).
+   Versand als hallo@ aus Gmail („Senden als“) über Brevo-SMTP; Brevo-DKIM-Einträge im DNS. DMARC unverändert (`p=quarantine`).
 5. **Kontaktformular** (umgestellt am 19.12.2026): `worker/index.js` nimmt `/api/kontakt` an und schickt als `formular@vantra-studio.de` an `hallo@`. Formspree wird nicht mehr genutzt (Konto kann gelöscht werden).
-   Cloudflare: Email Service → Sende-Domain `vantra-studio.de` (Einträge auf `cf-bounce`), Zieladresse `hallo@` bestätigt.
-6. **Verträge zur Auftragsverarbeitung**: bei Cloudflare (im Dashboard) und Zoho abschließen.
+5. **Kontaktformular** (umgestellt am 19.12.2026): `worker/index.js` nimmt `/api/kontakt` an und schickt als `formular@vantra-studio.de` an Gmail (Secret `FORMULAR_ZIEL`). Formspree wird nicht mehr genutzt (Konto kann gelöscht werden).
+   Cloudflare: Email Service → Sende-Domain `vantra-studio.de` (Einträge auf `cf-bounce`), Zieladresse Gmail bestätigt.
 7. **Rechtstexte** (erledigt am 16.12.2026): Impressum, Datenschutz und AGB mit Widerrufsbelehrung sind online.
    W-IdNr. ins Impressum eintragen, sobald das Finanzamt sie vergibt (nie die Steuernummer).
 8. **Umsatzsteuer** (erledigt): Preise als Endpreise mit Hinweis auf § 19 UStG.
@@ -52,7 +52,7 @@ Jeder Push auf `main` wird danach automatisch veröffentlicht.
 - **Google Search Console**: Domain-Property `vantra-studio.de`, bestätigt per TXT-Eintrag in Cloudflare (nicht löschen). Sitemap eingereicht.
 - **Nicht einschalten**, ohne die Datenschutzerklärung anzupassen: Bot Fight Mode, Web Analytics, Challenge-Seiten (setzen Cookies oder Skripte).
 - `.well-known/security.txt`: Ablaufdatum (`Expires`) jedes Jahr erneuern.
-- Zwei-Faktor-Anmeldung bei Cloudflare, INWX, GitHub, Zoho und Google einschalten.
+- Zwei-Faktor-Anmeldung bei Cloudflare, INWX, GitHub, Brevo und Google einschalten.
 
 ## Später: eigenes Postfach
 
