@@ -9,7 +9,7 @@ Entscheidung (13.12.2026): fester Preis, kein Lockangebot, so wenig Kosten wie m
 | Domain `vantra-studio.de` | INWX | 5,97 € pro Jahr (Stand 13.12.2026, Dauerpreis) |
 | Website | Cloudflare Workers, statische Assets (kostenlos, auch gewerblich erlaubt) | 0 € |
 | E-Mail `hallo@vantra-studio.de` | Zoho Mail Forever Free (echtes Postfach, EU-Rechenzentrum) | 0 € |
-| Kontaktformular | Formspree (Free: 50 Anfragen im Monat) | 0 € |
+| Kontaktformular | Eigener Worker + Cloudflare Email Service (an bestätigte Adresse hallo@) | 0 € |
 
 Am 13.12.2026 war `vantra-studio.de` laut DENIC noch frei (`vantra.de` ist vergeben).
 
@@ -20,7 +20,6 @@ Dieselbe Kombination eignet sich auch für Kundenseiten.
 - **INWX** und **Cloudflare**: mit deiner **privaten** Adresse anlegen, **nicht** mit `hallo@vantra-studio.de`.
   Grund: Diese Konten steuern Domain und DNS. Geht dort etwas kaputt, kommt auch keine Mail an `hallo@` mehr an,
   und eine Passwort-Zurücksetzung wäre unmöglich.
-- **Formspree**: mit `hallo@vantra-studio.de` (sobald die Weiterleitung läuft), dorthin gehen die Anfragen.
 - Überall die Zwei-Faktor-Anmeldung einschalten.
 
 ## Reihenfolge
@@ -37,9 +36,9 @@ Dieselbe Kombination eignet sich auch für Kundenseiten.
 4. **E-Mail** (umgestellt am 17.12.2026): Postfach `hallo@vantra-studio.de` bei Zoho Mail (Tarif Forever Free, zoho.eu).
    Cloudflare Email Routing ist abgeschaltet. DNS: MX `mx.zoho.eu` (10), `mx2.zoho.eu` (20), `mx3.zoho.eu` (50),
    SPF `v=spf1 include:zohomail.eu ~all`, DKIM `zmail._domainkey`, DMARC unverändert (`p=quarantine`).
-5. **Formspree** (erledigt am 16.12.2026): Formular „Vantra Kontakt“, ID `xgayznwv`, ist in `index.html` eingetragen.
-   Zieladresse vorerst die private Adresse, später in Formspree auf `hallo@vantra-studio.de` umstellen. DPA abschließen.
-6. **Verträge zur Auftragsverarbeitung**: bei Cloudflare (im Dashboard) und Formspree abschließen.
+5. **Kontaktformular** (umgestellt am 19.12.2026): `worker/index.js` nimmt `/api/kontakt` an und schickt als `formular@vantra-studio.de` an `hallo@`. Formspree wird nicht mehr genutzt (Konto kann gelöscht werden).
+   Cloudflare: Email Service → Sende-Domain `vantra-studio.de` (Einträge auf `cf-bounce`), Zieladresse `hallo@` bestätigt.
+6. **Verträge zur Auftragsverarbeitung**: bei Cloudflare (im Dashboard) und Zoho abschließen.
 7. **Rechtstexte** (erledigt am 16.12.2026): Impressum, Datenschutz und AGB mit Widerrufsbelehrung sind online.
    W-IdNr. ins Impressum eintragen, sobald das Finanzamt sie vergibt (nie die Steuernummer).
 8. **Umsatzsteuer** (erledigt): Preise als Endpreise mit Hinweis auf § 19 UStG.
@@ -53,7 +52,7 @@ Jeder Push auf `main` wird danach automatisch veröffentlicht.
 - **Google Search Console**: Domain-Property `vantra-studio.de`, bestätigt per TXT-Eintrag in Cloudflare (nicht löschen). Sitemap eingereicht.
 - **Nicht einschalten**, ohne die Datenschutzerklärung anzupassen: Bot Fight Mode, Web Analytics, Challenge-Seiten (setzen Cookies oder Skripte).
 - `.well-known/security.txt`: Ablaufdatum (`Expires`) jedes Jahr erneuern.
-- Zwei-Faktor-Anmeldung bei Cloudflare, INWX, GitHub, Formspree und Google einschalten.
+- Zwei-Faktor-Anmeldung bei Cloudflare, INWX, GitHub, Zoho und Google einschalten.
 
 ## Später: eigenes Postfach
 

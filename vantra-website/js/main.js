@@ -225,7 +225,7 @@
   document.querySelectorAll("[data-plan]").forEach((btn) => btn.addEventListener("click", () => setTimeout(showHint, 0)));
   showHint();
 
-  // ---- Kontaktformular: Prüfung & Versand (Formspree) ----
+  // ---- Kontaktformular: Prüfung & Versand (eigener Worker unter /api/kontakt, siehe worker/index.js) ----
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
   if (form) {
@@ -248,18 +248,6 @@
       if (!valid) {
         status.className = "form__status err";
         status.textContent = "Bitte fülle Name, E-Mail und die Zustimmung aus.";
-        return;
-      }
-
-      // Solange keine echte Formspree-ID eingetragen ist: Anfrage als vorausgefüllte E-Mail öffnen,
-      // damit keine Anfrage verloren geht.
-      if (form.action.includes("DEINE-ID")) {
-        const data = new FormData(form);
-        const subject = "Anfrage Erstgespräch – " + (data.get("paket") || "Noch offen");
-        const body = "Name: " + data.get("name") + "\nE-Mail: " + data.get("email") + "\nInteresse: " + (data.get("paket") || "Noch offen") + "\n\n" + (data.get("nachricht") || "");
-        window.location.href = "mailto:hallo@vantra-studio.de?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        status.className = "form__status ok";
-        status.textContent = "Dein E-Mail-Programm öffnet sich mit deiner Anfrage. Bitte dort noch auf Senden tippen.";
         return;
       }
 

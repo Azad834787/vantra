@@ -1,7 +1,7 @@
 # Vantra
 
 Statische Marketing-Website von **Vantra Studio** (Webdesign für KMU und Startups), Sprache Deutsch.
-Kein Framework, kein Build-Schritt, kein Backend.
+Kein Framework, kein Build-Schritt. Einziger Server-Code: `worker/index.js` (Kontaktformular, Versand über Cloudflare Email Service).
 
 ## Ordnerstruktur
 
@@ -16,7 +16,8 @@ vantra-website/
   bildquellen.txt      Nachweis der Bildquellen (CC0)
   robots.txt, sitemap.xml
   _headers             HTTP-Header für Cloudflare (Hosting, siehe HOSTING.md)
-wrangler.jsonc         Cloudflare-Workers-Konfiguration: veröffentlicht nur vantra-website/
+worker/index.js        Cloudflare Worker nur für /api/* (Kontaktformular → E-Mail an hallo@)
+wrangler.jsonc         Cloudflare-Workers-Konfiguration: statische Dateien aus vantra-website/ plus Worker
 _archiv-*/             Nur lokal, per .gitignore ausgeschlossen. Nie committen.
 ```
 

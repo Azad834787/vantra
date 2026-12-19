@@ -545,11 +545,10 @@
         </ul>
         <img class="contact__art" src="img/kontakt-gespraech.svg" alt="Illustration: Kalender mit einem 30-Minuten-Erstgespräch und grünem Haken" width="520" height="300" loading="lazy" decoding="async">
       </div>
-      <!-- Formular läuft über Formspree (Formular "Vantra Kontakt", ID xgayznwv). Zieladresse wird im Formspree-Konto eingestellt.
+      <!-- Formular läuft über den eigenen Worker (worker/index.js): Versand als formular@vantra-studio.de an hallo@vantra-studio.de.
            _gotcha ist eine unsichtbare Spam-Falle für Bots. -->
-      <form class="form reveal" id="contactForm" action="https://formspree.io/f/xgayznwv" method="POST" novalidate>
+      <form class="form reveal" id="contactForm" action="/api/kontakt" method="POST" novalidate>
         <h3>Kostenloses Erstgespräch</h3>
-        <input type="hidden" name="_subject" value="Neue Anfrage über vantra-studio.de">
         <input type="text" name="_gotcha" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="chips">
           <legend>Woran hast du Interesse?</legend>
@@ -607,6 +606,6 @@
 <!-- Sticky CTA für Mobilgeräte -->
 <a href="#kontakt" class="sticky-cta" id="stickyCta">Kostenloses Erstgespräch →</a>
 
-<script src="js/main.js?v=20261218"></script>
+<script src="js/main.js?v=20261219"></script>
 </body>
 </html>
