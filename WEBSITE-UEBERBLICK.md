@@ -105,9 +105,9 @@ Bis Google die Seite zeigt, vergehen meist einige Tage bis Wochen. Gute Platzier
 
 1. **Google-Konto** anlegen (am besten mit `hallo@vantra-studio.de`), danach Search Console und Unternehmensprofil wie in Abschnitt 5.
 2. **Kontaktformular:** läuft über den eigenen Worker (`worker/index.js`) und schickt jede Anfrage als `formular@vantra-studio.de` an `hallo@`. Formspree wird nicht mehr gebraucht.
-3. **E-Mail** (umgestellt am 19.12.2026, Zoho wird nicht mehr genutzt): Mails an `hallo@` leitet Cloudflare an Gmail weiter. In Gmail ist „Senden als hallo@“ über Brevo eingerichtet. Brevo-AV-Vertrag abschließen.
+3. **E-Mail** (umgestellt am 19.12.2026, Zoho wird nicht mehr genutzt): Mails an `hallo@` leitet Cloudflare an Gmail weiter. In Gmail ist „Senden als hallo@“ über Brevo eingerichtet. Brevo-AV-Vertrag gilt automatisch (Anhang 3 der Brevo-Bedingungen), Kopie lokal in `_archiv-vertraege/`.
 4. **Foto** für den Abschnitt „Über mich“ schicken.
-5. Zwei-Faktor-Anmeldung überall einschalten, AV-Vertrag mit Brevo abschließen, Referenz-Freigabe schriftlich festhalten.
+5. Zwei-Faktor-Anmeldung überall einschalten, Referenz-Freigabe schriftlich festhalten.
 6. Gewerbe anmelden, dann ELSTER-Fragebogen.
 
 ## 9. Was in der Endprüfung geprüft wurde
