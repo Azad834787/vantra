@@ -16,14 +16,14 @@ An der Website selbst muss nur noch etwas geändert werden, wenn du einen neuen 
 | Hosting | Cloudflare Workers | Liefert die Seite weltweit schnell und verschlüsselt aus | kostenlos |
 | Domain | INWX, DNS bei Cloudflare | `vantra-studio.de` | ca. 5–10 € im Jahr |
 | E-Mail `hallo@` | Zoho Mail (Forever Free, EU) | Echtes Postfach: empfangen und senden als hallo@ | kostenlos |
-| Kontaktformular | Formspree, Formular-ID `xgayznwv` | Nimmt Anfragen an und schickt sie dir per Mail | kostenlos bis 50 Anfragen im Monat |
+| Kontaktformular | Eigener Cloudflare Worker | Schickt jede Anfrage als „Vantra Website“ <formular@vantra-studio.de> an hallo@ | kostenlos |
 
 Die Seite hat kein WordPress, keine Datenbank und keine Plugins, also gibt es auch nichts zu aktualisieren und kaum etwas, das gehackt werden kann.
-Die eigentliche Schwachstelle sind deine **Konten**: Wer an GitHub oder Cloudflare kommt, kann die Seite ändern. Deshalb überall die Zwei-Faktor-Anmeldung einschalten, bei GitHub, Cloudflare, INWX, Formspree und Google.
+Die eigentliche Schwachstelle sind deine **Konten**: Wer an GitHub oder Cloudflare kommt, kann die Seite ändern. Deshalb überall die Zwei-Faktor-Anmeldung einschalten, bei GitHub, Cloudflare, INWX, Zoho und Google.
 
 ## 3. Kontaktweg: Wie eine Anfrage bei dir ankommt
 
-Kunde füllt das Formular aus → Formspree → Mail an `hallo@vantra-studio.de` → dein Zoho-Postfach.
+Kunde füllt das Formular aus → Cloudflare (eigener Worker) → Mail von `formular@vantra-studio.de` an `hallo@vantra-studio.de` → dein Zoho-Postfach.
 
 Du antwortest direkt aus Zoho (Web oder Zoho-Mail-App). Der Kunde sieht `hallo@vantra-studio.de`, nie deine private Adresse.
 
@@ -37,7 +37,7 @@ Später kannst du sie durch eine Geschäftsadresse ersetzen, etwa ein Büro oder
 ### Datenschutzerklärung
 - **Keine Cookies, kein Tracking** → du brauchst **keinen Cookie-Banner**. Das ist ein echter Vorteil, also bitte so lassen.
 - Besucherzahlen misst **Cloudflare Web Analytics**. Das kommt ohne Cookies aus und steht in Abschnitt 9 der Datenschutzerklärung.
-- Genannt sind alle Dienste, die Daten berühren: Cloudflare (Hosting), Formspree (Formular), Zoho Mail (Postfach). Die Schriften laufen über den eigenen Server, nicht über Google.
+- Genannt sind alle Dienste, die Daten berühren: Cloudflare (Hosting und Formular-Versand), Zoho Mail (Postfach). Die Schriften laufen über den eigenen Server, nicht über Google.
 - **Goldene Regel:** Jeder neue Dienst muss **vorher** in die Datenschutzerklärung, zum Beispiel Google Analytics, Google Maps, YouTube-Videos, Calendly, Zoho Mail oder ein Chat-Widget. Sonst droht eine Abmahnung. Sag mir einfach Bescheid, ich trage es ein.
 
 ### AGB und Widerrufsbelehrung
@@ -59,9 +59,9 @@ Danach kommt der Fragebogen zur steuerlichen Erfassung über ELSTER.
 Dein Onkel hat zugestimmt. Halte das kurz **schriftlich** fest, eine WhatsApp-Nachricht reicht („Ja, Vantra darf meine Seite als Referenz zeigen“). So verlangt es auch § 8 Abs. 4 deiner eigenen AGB.
 
 ### Verträge zur Auftragsverarbeitung (AV-Verträge)
-In der Datenschutzerklärung steht, dass mit Cloudflare und Formspree solche Verträge bestehen. **Das muss auch stimmen:**
+In der Datenschutzerklärung steht, dass mit Cloudflare und Zoho solche Verträge bestehen. **Das muss auch stimmen:**
 - **Cloudflare:** Der Vertrag ist automatisch Teil der Nutzungsbedingungen. Du musst nichts tun, kannst ihn aber im Dashboard als PDF herunterladen und ablegen.
-- **Formspree:** Den Vertrag (DPA) im Konto beziehungsweise über die Rechtsseite von Formspree abschließen und ablegen.
+- **Zoho:** Den AV-Vertrag in den Zoho-Kontoeinstellungen (Datenschutz) digital unterschreiben und ablegen.
 
 ### Was die Seite nicht ist
 Die Texte sind sorgfältig erstellt, aber keine Anwaltsprüfung. Eine kurze Prüfung bei der IHK (für Mitglieder oft kostenlos) gibt dir zusätzliche Sicherheit.
@@ -96,23 +96,22 @@ Bis Google die Seite zeigt, vergehen meist einige Tage bis Wochen. Gute Platzier
 |---|---|
 | Neuer Dienst (Analytics, Maps, Zoho, …) | Datenschutzerklärung und Sicherheitsregeln anpassen, **vorher** |
 | Preise ändern | Preisbereich, FAQ und die Daten für Google mit anpassen |
-| Mehr als 50 Anfragen im Monat | Formspree-Tarif prüfen (schönes Problem) |
+| Formular-Mail kommt nicht an | Cloudflare → Workers → vantra → Logs ansehen; Zieladresse hallo@ muss in Cloudflare bestätigt sein |
 | Dezember 2027 | security.txt erneuern |
 | Umsatz über 25.000 € / 100.000 € | Kleinunternehmerstatus prüfen, Preise anpassen |
 | Umzug | Impressum, Datenschutz, AGB und die Daten für Google ändern |
 
 ## 8. Deine nächsten Schritte
 
-1. **Google-Konto** anlegen (am besten mit `hallo@vantra-studio.de`), danach Search Console und Unternehmensprofil wie in Abschnitt 5.
-2. **Formspree:** Die Formular-ID **`xgayznwv` ist bereits eingetragen** und funktioniert im Test. Prüfe nur in deinem Formspree-Konto, ob das wirklich dein Formular ist. Wenn ja, ist nichts mehr zu tun.
-   Schick dann eine echte Testanfrage über die Seite und schau, ob sie ankommt.
+2. **Kontaktformular:** läuft über den eigenen Worker (`worker/index.js`) und schickt jede Anfrage als `formular@vantra-studio.de` an `hallo@`. Formspree wird nicht mehr gebraucht.
+   Schick nach jeder Änderung eine Testanfrage über die Seite und schau, ob sie in Zoho ankommt.
 3. **Zoho Mail** (echtes Postfach für `hallo@`), Schritt für Schritt in [ZOHO-MAIL-WORKFLOW.md](ZOHO-MAIL-WORKFLOW.md). Beim Wechsel ändert sich Folgendes:
    - Bei der Anmeldung das **EU-Rechenzentrum** wählen (zoho.eu).
    - Die MX-Einträge bei Cloudflare werden auf Zoho umgestellt, und Cloudflare Email Routing wird abgeschaltet. Beides gleichzeitig, sonst gehen Mails verloren.
    - **Danach muss ich Abschnitt 7 der Datenschutzerklärung von Gmail auf Zoho ändern.** Das ist die einzige Änderung, die dann noch an der Seite nötig ist.
    - Mit Zoho den AV-Vertrag (DPA) abschließen.
 4. **Foto** für den Abschnitt „Über mich“ schicken.
-5. Zwei-Faktor-Anmeldung überall einschalten, AV-Vertrag mit Formspree abschließen, Referenz-Freigabe schriftlich festhalten.
+5. Zwei-Faktor-Anmeldung überall einschalten, AV-Vertrag mit Zoho abschließen, Referenz-Freigabe schriftlich festhalten.
 6. Gewerbe anmelden, dann ELSTER-Fragebogen.
 
 ## 9. Was in der Endprüfung geprüft wurde

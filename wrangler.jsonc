@@ -1,12 +1,25 @@
-// Konfiguration für Cloudflare Workers (statische Website, kein Build).
+// Konfiguration für Cloudflare Workers (statische Website plus kleiner Worker fürs Kontaktformular, kein Build).
 // Cloudflare baut bei jedem Push auf main neu und führt "npx wrangler deploy" aus.
-// Veröffentlicht wird nur der Ordner vantra-website/, nicht der Rest des Repos.
+// Veröffentlicht werden nur der Ordner vantra-website/ (statische Dateien) und worker/index.js.
+// Der Worker läuft nur für /api/* (run_worker_first), alles andere liefert Cloudflare direkt als Datei aus.
 // Seiten wie /impressum.html leitet Cloudflare auf /impressum um; die Canonicals zeigen deshalb auf die Pfade ohne .html.
+// E-Mail-Versand: Sende-Domain vantra-studio.de ist im Cloudflare Email Service eingerichtet (Einträge auf cf-bounce.*),
+// hallo@vantra-studio.de ist als Zieladresse bestätigt. Andere Empfänger sind im kostenlosen Tarif nicht möglich.
 {
   "name": "vantra",
+  "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./vantra-website",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["hallo@vantra-studio.de"],
+      "allowed_sender_addresses": ["formular@vantra-studio.de"]
+    }
+  ],
+  "observability": { "enabled": true }
 }
