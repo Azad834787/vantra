@@ -103,6 +103,7 @@ Bis Google die Seite zeigt, vergehen meist einige Tage bis Wochen. Gute Platzier
 
 ## 8. Deine nächsten Schritte
 
+1. **Google-Konto** anlegen (am besten mit `hallo@vantra-studio.de`), danach Search Console und Unternehmensprofil wie in Abschnitt 5.
 2. **Kontaktformular:** läuft über den eigenen Worker (`worker/index.js`) und schickt jede Anfrage als `formular@vantra-studio.de` an `hallo@`. Formspree wird nicht mehr gebraucht.
    Schick nach jeder Änderung eine Testanfrage über die Seite und schau, ob sie in Zoho ankommt.
 3. **Zoho Mail** (echtes Postfach für `hallo@`), Schritt für Schritt in [ZOHO-MAIL-WORKFLOW.md](ZOHO-MAIL-WORKFLOW.md). Beim Wechsel ändert sich Folgendes:
