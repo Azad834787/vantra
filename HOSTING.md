@@ -35,8 +35,15 @@ Dieselbe Kombination eignet sich auch für Kundenseiten.
    Vorher die alten DNS-Einträge der INWX-Parkseite (A-Records auf 185.181.104.242) löschen.
 4. **E-Mail** (umgestellt am 19.12.2026, vorher Zoho): Cloudflare Email Routing leitet `hallo@` an Gmail weiter
    (MX route1-3.mx.cloudflare.net, SPF `include:_spf.mx.cloudflare.net`, DKIM `cf2024-1`, von Cloudflare verwaltet).
-   Versand als hallo@ aus Gmail („Senden als“) über Brevo-SMTP; Brevo-DKIM-Einträge im DNS. DMARC unverändert (`p=quarantine`).
-5. **Kontaktformular** (umgestellt am 19.12.2026): `worker/index.js` nimmt `/api/kontakt` an und schickt als `formular@vantra-studio.de` an `hallo@`. Formspree wird nicht mehr genutzt (Konto kann gelöscht werden).
+   Versand als hallo@ aus Gmail („Senden als“) über Brevo-SMTP. DMARC unverändert (`p=quarantine`).
+   - Brevo-Domain authentifiziert (19.12.2026) mit TXT `@` `brevo-code:…` und CNAME `brevo1._domainkey`/`brevo2._domainkey`
+     → `b1`/`b2.vantra-studio-de.dkim.brevo.com` (nur DNS, nicht proxied). Absender „Vantra Studio“ <hallo@> in Brevo verifiziert.
+   - Gmail → Einstellungen → Konten & Import → Senden als: SMTP `smtp-relay.brevo.com`, Port 587, TLS,
+     Nutzername = Brevo-SMTP-Login (Brevo → SMTP & API), Passwort = SMTP-Schlüssel (nur dort, nie ins Repo).
+     Antworten „von derselben Adresse, an die die Nachricht gesendet wurde“.
+   - Wichtig: Brevo → Sicherheit → Zugelassene IPs → Sperre für **SMTP-Schlüssel deaktiviert** lassen.
+     Gmail sendet von wechselnden IPs; mit Sperre kommt Fehler `525 Unauthorized IP address`.
+   - Zoho Mail wurde am 19.12.2026 gekündigt bzw. die Domain dort gelöscht.
 5. **Kontaktformular** (umgestellt am 19.12.2026): `worker/index.js` nimmt `/api/kontakt` an und schickt als `formular@vantra-studio.de` an Gmail (Secret `FORMULAR_ZIEL`). Formspree wird nicht mehr genutzt (Konto kann gelöscht werden).
    Cloudflare: Email Service → Sende-Domain `vantra-studio.de` (Einträge auf `cf-bounce`), Zieladresse Gmail bestätigt.
 7. **Rechtstexte** (erledigt am 16.12.2026): Impressum, Datenschutz und AGB mit Widerrufsbelehrung sind online.
