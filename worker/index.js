@@ -1,11 +1,12 @@
 // Worker für vantra-studio.de
 // Die Website selbst sind statische Dateien (Ordner vantra-website/), die Cloudflare direkt ausliefert.
 // Dieser Worker läuft nur für /api/* (siehe "run_worker_first" in wrangler.jsonc) und nimmt das Kontaktformular an.
-// Versand über Cloudflare Email Service: Absender formular@vantra-studio.de, Empfänger hallo@vantra-studio.de (Zoho).
-// Im kostenlosen Workers-Tarif geht das nur an bestätigte Zieladressen; hallo@ ist in Cloudflare bestätigt.
-// Es wird nichts gespeichert: Die Anfrage geht nur als E-Mail an hallo@.
+// Versand über Cloudflare Email Service: Absender formular@vantra-studio.de.
+// Im kostenlosen Workers-Tarif geht das nur an in Cloudflare bestätigte Zieladressen. hallo@ ließ sich dort nicht
+// bestätigen, deshalb geht die Mail an eine bestätigte private Adresse, die per Filter an hallo@ (Zoho) weiterleitet.
+// Diese Adresse steht NICHT im Code, sondern als Secret "FORMULAR_ZIEL" in Cloudflare (Worker → Einstellungen → Variablen).
+// Es wird nichts gespeichert: Die Anfrage geht nur als E-Mail raus.
 
-const ZIEL = "hallo@vantra-studio.de";
 const ABSENDER = { email: "formular@vantra-studio.de", name: "Vantra Studio" };
 const ERLAUBTE_HERKUNFT = ["https://vantra-studio.de", "https://www.vantra-studio.de"];
 const PAKETE = ["Start", "Business", "Premium", "Betreuung", "Noch offen"];
@@ -68,10 +69,15 @@ async function kontakt(request, env) {
     "Zum Antworten einfach auf diese E-Mail antworten. Die Antwort geht direkt an " + email + ".",
   ].join("\n");
 
+  if (!env.FORMULAR_ZIEL) {
+    console.error("Secret FORMULAR_ZIEL fehlt");
+    return antwort({ ok: false, fehler: "Versand nicht eingerichtet" }, 500);
+  }
+
   try {
     await env.EMAIL.send({
       from: ABSENDER,
-      to: ZIEL,
+      to: env.FORMULAR_ZIEL,
       replyTo: { email, name },
       subject: "Neue Anfrage über vantra-studio.de: " + name.slice(0, 80),
       text: inhalt,

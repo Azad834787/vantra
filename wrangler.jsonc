@@ -4,7 +4,9 @@
 // Der Worker läuft nur für /api/* (run_worker_first), alles andere liefert Cloudflare direkt als Datei aus.
 // Seiten wie /impressum.html leitet Cloudflare auf /impressum um; die Canonicals zeigen deshalb auf die Pfade ohne .html.
 // E-Mail-Versand: Sende-Domain vantra-studio.de ist im Cloudflare Email Service eingerichtet (Einträge auf cf-bounce.*),
-// hallo@vantra-studio.de ist als Zieladresse bestätigt. Andere Empfänger sind im kostenlosen Tarif nicht möglich.
+// Empfänger ist das Secret FORMULAR_ZIEL (in Cloudflare gesetzt, nicht im Repo); es muss in Cloudflare eine bestätigte
+// Zieladresse sein (kostenloser Tarif). Von dort leitet ein Filter an hallo@vantra-studio.de weiter.
+// WICHTIG: "keep_vars" sorgt dafür, dass ein Deploy das im Dashboard gesetzte Secret nicht löscht.
 {
   "name": "vantra",
   "main": "worker/index.js",
@@ -17,9 +19,9 @@
   "send_email": [
     {
       "name": "EMAIL",
-      "allowed_destination_addresses": ["hallo@vantra-studio.de"],
       "allowed_sender_addresses": ["formular@vantra-studio.de"]
     }
   ],
+  "keep_vars": true,
   "observability": { "enabled": true }
 }
