@@ -1,5 +1,7 @@
 # Workflow: Zoho Mail für hallo@vantra-studio.de
 
+> **Veraltet seit 19.12.2026:** Zoho wird nicht mehr genutzt. E-Mail läuft über Cloudflare Email Routing → Gmail, Versand als hallo@ über Brevo (siehe HOSTING.md).
+
 > **Erledigt am 17.12.2026:** Schritte 1–4 und die Datenschutzerklärung. Noch offen: Formspree-Empfänger (Schritt 6), Tests (Schritt 5), Zwei-Faktor-Anmeldung und AV-Vertrag in Zoho.
 
 Ziel: ein echtes Postfach für `hallo@vantra-studio.de`, aus dem du auch **sendest**. Kunden sehen dann nie deine private Adresse.

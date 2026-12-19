@@ -2,8 +2,8 @@
 // Die Website selbst sind statische Dateien (Ordner vantra-website/), die Cloudflare direkt ausliefert.
 // Dieser Worker läuft nur für /api/* (siehe "run_worker_first" in wrangler.jsonc) und nimmt das Kontaktformular an.
 // Versand über Cloudflare Email Service: Absender formular@vantra-studio.de.
-// Im kostenlosen Workers-Tarif geht das nur an in Cloudflare bestätigte Zieladressen. hallo@ ließ sich dort nicht
-// bestätigen, deshalb geht die Mail an eine bestätigte private Adresse, die per Filter an hallo@ (Zoho) weiterleitet.
+// Im kostenlosen Workers-Tarif geht das nur an in Cloudflare bestätigte Zieladressen. Ziel ist deshalb das Gmail-Postfach
+// (dort laufen auch alle Mails an hallo@ über Cloudflare Email Routing ein).
 // Diese Adresse steht NICHT im Code, sondern als Secret "FORMULAR_ZIEL" in Cloudflare (Worker → Einstellungen → Variablen).
 // Es wird nichts gespeichert: Die Anfrage geht nur als E-Mail raus.
 
